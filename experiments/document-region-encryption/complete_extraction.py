@@ -1,6 +1,8 @@
 """Time all pressure fields of paired native and image-only PDFs through Godot."""
 import argparse
 import hashlib
+import importlib.util
+import os
 import gaze_scan
 import json
 import math
@@ -22,8 +24,8 @@ from revision_trial import page_data, read, rapid_read, RapidOCR, onnxruntime
 from run import Context, canonical, open_region, seal_region
 
 
-def prepare(root):
-    rng = random.Random(982366)
+def prepare(root, seed=982366):
+    rng = random.Random(seed)
     jobs = []
     for i in range(24):
         bundles = [(d,r,page_data(rng,d,r,bool((i+j)%2),rng.randrange(35)))
@@ -80,16 +82,26 @@ def process(path, engine, grants):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--full-page", action="store_true")
+    parser.add_argument("--tessdata", help="Enable persistent gaze OCR using tesserocr and this English model directory")
+    parser.add_argument("--sheet", action="store_true", help="Use the original batched gaze reader")
+    parser.add_argument("--seed", type=int, default=982366)
     args = parser.parse_args()
     onnxruntime.disable_telemetry_events()
     start = perf_counter()
     engine = RapidOCR(intra_op_num_threads=2,inter_op_num_threads=1)
+    api = None
+    models = Path(args.tessdata or os.getenv("TESSDATA_PREFIX") or "/usr/share/tesseract-ocr/5/tessdata")
+    available = importlib.util.find_spec("tesserocr") and (models / "eng.traineddata").is_file()
+    if not args.full_page and not args.sheet and (args.tessdata or available):
+        from tesserocr import PyTessBaseAPI, PSM
+        api = PyTessBaseAPI(path=str(models), lang="eng", psm=PSM.SINGLE_LINE)
+    print("Scan reader", "full page" if args.full_page else "adaptive gaze" if api else "sheet gaze")
     init_ms = 1000*(perf_counter()-start)
     session = secrets.token_hex(32)
     grants = {(d,r,s) for d,r in [("P417","A"),("P417","B"),("P812","B")]
               for s in ("Alpha","Bravo","Delta")}
     with tempfile.TemporaryDirectory() as tmp:
-        jobs = prepare(Path(tmp))
+        jobs = prepare(Path(tmp), args.seed)
         class Handler(socketserver.StreamRequestHandler):
             def handle(self):
                 self.request.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
@@ -105,7 +117,7 @@ def main():
                     path, scan, _ = jobs[job]
                     if not args.full_page and scan:
                         if "points" in req:
-                            reply = canonical(gaze_scan.extract(pending.pop(job),req["points"],engine,grants))
+                            reply = canonical(gaze_scan.extract(pending.pop(job),req["points"],engine,grants,api))
                         else:
                             svg, pending[job] = gaze_scan.prepare_map(path)
                             reply = canonical({"svg":svg})
@@ -122,6 +134,8 @@ def main():
                     raise RuntimeError(proc.stderr+proc.stdout)
             finally:
                 server.shutdown()
+                if api is not None:
+                    api.End()
         results = [json.loads(s) for s in proc.stdout.splitlines() if s.startswith("{")]
         if [r["job"] for r in results] != list(range(len(jobs))):
             raise RuntimeError("Missing Godot deliveries")
