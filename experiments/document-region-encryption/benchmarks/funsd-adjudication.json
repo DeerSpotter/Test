@@ -1,0 +1,252 @@
+{
+  "test": {
+    "pages": 34,
+    "scores": {
+      "tesseract": {
+        "other_mismatch": 128,
+        "separator_spacing_only": 46,
+        "exact": 60,
+        "abstained": 16
+      },
+      "rapidocr": {
+        "other_mismatch": 61,
+        "separator_spacing_only": 65,
+        "exact": 105,
+        "abstained": 19
+      },
+      "agreement": {
+        "abstained": 147,
+        "separator_spacing_only": 45,
+        "exact": 56,
+        "other_mismatch": 2
+      },
+      "numeric_plus_reread": {
+        "abstained": 154,
+        "separator_spacing_only": 44,
+        "exact": 52
+      }
+    },
+    "residual_agreement_errors": [
+      {
+        "page": "82253362_3364",
+        "field": 21,
+        "expected": "22",
+        "agreed": "2",
+        "released_after_reread": false
+      },
+      {
+        "page": "87528321",
+        "field": 32,
+        "expected": "8-17-88",
+        "agreed": "A-17-88",
+        "released_after_reread": false
+      }
+    ]
+  },
+  "validation": {
+    "pages": 121,
+    "scores": {
+      "tesseract": {
+        "separator_spacing_only": 94,
+        "other_mismatch": 302,
+        "abstained": 71,
+        "exact": 306
+      },
+      "rapidocr": {
+        "separator_spacing_only": 133,
+        "other_mismatch": 183,
+        "exact": 374,
+        "abstained": 83
+      },
+      "agreement": {
+        "separator_spacing_only": 85,
+        "abstained": 392,
+        "exact": 271,
+        "other_mismatch": 25
+      },
+      "numeric_plus_reread": {
+        "separator_spacing_only": 83,
+        "abstained": 413,
+        "exact": 256,
+        "other_mismatch": 21
+      }
+    },
+    "residual_agreement_errors": [
+      {
+        "page": "0000999294",
+        "field": 49,
+        "expected": "4.51",
+        "agreed": "4.51.",
+        "released_after_reread": true
+      },
+      {
+        "page": "0001129658",
+        "field": 34,
+        "expected": "917- 663 5979",
+        "agreed": "917-663-5979",
+        "released_after_reread": true
+      },
+      {
+        "page": "0001129658",
+        "field": 35,
+        "expected": "917- 663 3056",
+        "agreed": "917-663-3056",
+        "released_after_reread": true
+      },
+      {
+        "page": "0001209043",
+        "field": 34,
+        "expected": "29",
+        "agreed": "2",
+        "released_after_reread": false
+      },
+      {
+        "page": "0001438955",
+        "field": 36,
+        "expected": "3.4%",
+        "agreed": "3.48",
+        "released_after_reread": false
+      },
+      {
+        "page": "0001438955",
+        "field": 38,
+        "expected": "7%",
+        "agreed": "7",
+        "released_after_reread": false
+      },
+      {
+        "page": "0001463282",
+        "field": 62,
+        "expected": "4/",
+        "agreed": "4/10/90",
+        "released_after_reread": true
+      },
+      {
+        "page": "0001463282",
+        "field": 63,
+        "expected": "12/ 90",
+        "agreed": "4/12/90",
+        "released_after_reread": true
+      },
+      {
+        "page": "0011845203",
+        "field": 44,
+        "expected": "1- 502- 568 8092",
+        "agreed": "1-502-568-8092",
+        "released_after_reread": true
+      },
+      {
+        "page": "0012529295",
+        "field": 64,
+        "expected": "1. 500",
+        "agreed": "1,500",
+        "released_after_reread": true
+      },
+      {
+        "page": "0012602424",
+        "field": 65,
+        "expected": "17 195. 66",
+        "agreed": "17,195.66",
+        "released_after_reread": true
+      },
+      {
+        "page": "0060094595",
+        "field": 33,
+        "expected": "0. .34",
+        "agreed": "0.34",
+        "released_after_reread": true
+      },
+      {
+        "page": "0060094595",
+        "field": 34,
+        "expected": "39. .7",
+        "agreed": "39.7",
+        "released_after_reread": true
+      },
+      {
+        "page": "0060094595",
+        "field": 49,
+        "expected": "2 2.99",
+        "agreed": "2.99",
+        "released_after_reread": true
+      },
+      {
+        "page": "00836244",
+        "field": 71,
+        "expected": "3 .33.33",
+        "agreed": "3.33",
+        "released_after_reread": true
+      },
+      {
+        "page": "00837285",
+        "field": 44,
+        "expected": "11/1381",
+        "agreed": "11/13/81",
+        "released_after_reread": true
+      },
+      {
+        "page": "00860012_00860014",
+        "field": 29,
+        "expected": "642 149",
+        "agreed": "642-149",
+        "released_after_reread": true
+      },
+      {
+        "page": "00860012_00860014",
+        "field": 38,
+        "expected": "21 017",
+        "agreed": "21,017",
+        "released_after_reread": true
+      },
+      {
+        "page": "11508234",
+        "field": 19,
+        "expected": "29,216",
+        "agreed": "29.216",
+        "released_after_reread": false
+      },
+      {
+        "page": "716552",
+        "field": 51,
+        "expected": "1010/ 30/ 8181",
+        "agreed": "10/30/81",
+        "released_after_reread": true
+      },
+      {
+        "page": "87533049",
+        "field": 37,
+        "expected": "1. 213, 400",
+        "agreed": "1,213,400",
+        "released_after_reread": true
+      },
+      {
+        "page": "88547278_88547279",
+        "field": 19,
+        "expected": "89,725",
+        "agreed": "89,725.",
+        "released_after_reread": true
+      },
+      {
+        "page": "89867723",
+        "field": 54,
+        "expected": "1. 500. 00",
+        "agreed": "1,500.00",
+        "released_after_reread": true
+      },
+      {
+        "page": "91104867",
+        "field": 3,
+        "expected": "19.000",
+        "agreed": "19,000",
+        "released_after_reread": true
+      },
+      {
+        "page": "91391286",
+        "field": 8,
+        "expected": "25,461",
+        "agreed": "25.461",
+        "released_after_reread": true
+      }
+    ]
+  }
+}
