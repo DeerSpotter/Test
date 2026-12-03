@@ -38,7 +38,7 @@ func _initialize():
 		var previous := {}
 		for route in (["map", "direct"] if i%2 == 0 else ["direct","map"]):
 			start = Time.get_ticks_usec()
-			var result := exchange({"route":route, "key":handles[idx] if route=="map" else idx, "rev":1})
+			var result := exchange({"route":route, "key":handles[idx] if route=="map" else idx, "rev":setup.revision})
 			var elapsed := Time.get_ticks_usec()-start
 			if result.is_empty() or (not previous.is_empty() and result != previous):
 				quit(3)
@@ -58,7 +58,7 @@ func _initialize():
 				var index := ((16*i+j)*37)%handles.size()
 				keys.append(handles[index] if route=="map" else index)
 			start = Time.get_ticks_usec()
-			var batch := exchange({"route":route,"keys":keys,"rev":1})
+			var batch := exchange({"route":route,"keys":keys,"rev":setup.revision})
 			var elapsed := Time.get_ticks_usec()-start
 			if batch.get("items",[]).size()!=16 or (not previous.is_empty() and previous != batch):
 				quit(6)

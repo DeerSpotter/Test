@@ -4,6 +4,30 @@ Test whether an authorized worker can answer a chart question while receiving on
 
 The synthetic document has eight presegmented regions. Five describe a pressure-drop chart and its required context. Three carry protected price, customer, and bank canaries. The full and restricted workers must both answer `Connector A: Pressure drop is 42.7 Pa at air speed 2.0 m/s.` The restricted worker must receive no protected canary values.
 
+## Persistent encrypted archive
+
+[Importer and read-only store](region_store.py) · [Two-role Godot demo](persistent_demo.py) · [Tests](test_region_store.py) · [Recorded CPU run](benchmarks/persistent-store.json)
+
+From this directory, install the pinned cryptography dependency, PyMuPDF and Godot 4. Use separate private key and archive directories outside the checkout. Supply your own PDF path and trusted revision label.
+
+```bash
+python -m pip install -r requirements.txt PyMuPDF==1.26.6
+python -m unittest -v test_region_store
+mkdir -p "$HOME/.region-keys" "$HOME/region-archives"
+key="$HOME/.region-keys/demo.key"
+db="$HOME/region-archives/demo.sqlite"
+python region_store.py key "$key"
+python region_store.py import "$key" --pdf "$PDF" --out "$db" --revision demo-1
+# Copy the archive ID from the import receipt into ARCHIVE_ID.
+python persistent_demo.py "$db" "$key" "$ARCHIVE_ID" demo-1
+```
+
+Keep the receipt in trusted storage. Preserve the key separately. Creation refuses to overwrite existing files. The trusted service opens an immutable SQLite snapshot by expected archive ID and revision. Its encrypted manifest binds the source digest, supplied revision and ordered handles. Each record has a fresh AES-256-GCM key wrapped under the operator key. Authentication binds the archive and handle. The service checks current grants before unwrapping the requested record. Record count and padded sizes remain visible.
+
+The importer extracts selectable words and coordinates. Image-only pages require separate extraction. The archive represents extracted content and cannot reconstruct the original PDF. Keep the source in protected storage. The local benchmark gives both roles the same handles, grants the owner all words and grants the supplier alternating words. This scripted policy tests routing. Production use needs reviewed semantic groups, identity, managed keys and a trusted current-revision registry.
+
+In the recorded run, the importer exited and its temporary source copy was removed before a fresh service started. The public STM32H7 schematic yielded 2,879 records in 133 ms. Reopening took 1.73 ms inside the service. Owner median lookup was 97 microseconds, or 27.94 microseconds per field in batches of 16. The archive occupied 1,318,912 bytes for a 663,333-byte source. The shared handle map was 100,798 bytes. Timings are local observations.
+
 ## Full-document extraction
 
 Godot reads an SVG region map and sends scripted gaze points to a local Python service. The service selects pressure fields, checks grants, verifies scan readings, performs an AES-GCM round trip and returns the batch. Native PDFs use selectable text. Adaptive gaze keeps Tesseract loaded, reuses identical crops within a document, changes magnification by field type and retries disagreements with RapidOCR and Tesseract.
@@ -102,7 +126,7 @@ A local smoke run passed all 25 checks. The full view disclosed 8 regions and 1,
 
 This experiment uses real authenticated encryption with a synthetic fixture, a scripted answer worker, a local session issuer, and manually defined region groups. Those are explicit stand-ins for PDF segmentation, model inference, deployed identity, and automatic dependency selection. The worker shares the host and can read the source file, which contains the synthetic fixture. Its subprocess is an input boundary, not an operating system sandbox. The canary checks inspect the specified exported artifacts and do not establish protection against arbitrary reconstruction or side channels.
 
-The broker and its in-memory keys, policy, and context must be trusted. Region count, ciphertext volume, and access timing remain observable. Revocation affects future requests and server cache, and cannot recall plaintext already released. Binding a version authenticates it but does not provide an external monotonic version authority or prevent rollback by a compromised trusted broker. Production identity, persistent key management, signed evidence and isolation between clients and source storage remain open.
+The broker and its in-memory keys, policy, and context must be trusted. Region count, ciphertext volume, and access timing remain observable. Revocation affects future requests and server cache, and cannot recall plaintext already released. Binding a version authenticates it but does not provide an external monotonic version authority or prevent rollback by a compromised trusted broker. Production identity, managed key storage, signed evidence and isolation between clients and source storage remain open.
 
 ## CI
 

@@ -31,6 +31,7 @@ jobs:
             python3 -m venv "$RUNNER_TEMP/ocr-venv"
             source "$RUNNER_TEMP/ocr-venv/bin/activate"
             python -m pip install -r experiments/document-region-encryption/requirements.txt
+            python -B -m unittest discover -s experiments/document-region-encryption -p test_region_store.py -v
             python -B experiments/document-region-encryption/run.py --out "$RUNNER_TEMP/document-region-encryption.json"
           ) 2>&1 | tee "$RUNNER_TEMP/document-region-encryption.log"
           result=${PIPESTATUS[0]}

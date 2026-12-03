@@ -36,11 +36,20 @@ def bench(path):
     if len(records) < 2:
         raise ValueError("Need at least two text fields")
     handles = list(records)
-    tokens = {secrets.token_hex(32): role for role in ("owner","supplier")}
-    grants = {"owner":set(handles), "supplier":set(handles[::2])}
     stats = {"records":len(records),"pdf_bytes":len(data),"import_ms":(perf_counter()-start)*1000,
              "map_payload_bytes":len(canonical({"handles":handles}))}
 
+    def load(selector, allowed):
+        key, ctx, packet = records[selector]
+        payload = open_region(key, ctx, packet)
+        return dict(payload, page=ctx.page, bounds=ctx.bounds, document=ctx.document, rev=1)
+
+    return serve(handles, load, stats)
+
+
+def serve(handles, load, stats, revision=1):
+    tokens = {secrets.token_hex(32): role for role in ("owner","supplier")}
+    grants = {"owner":set(handles), "supplier":set(handles[::2])}
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
             self.request.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -54,16 +63,14 @@ def bench(path):
                 if role is None:
                     role = tokens.get(req.get("token"))
                     if role:
-                        reply = {"handles":handles}
-                elif req.get("rev") == 1:
+                        reply = {"handles":handles, "revision":revision}
+                elif req.get("rev") == revision:
                     def read_field(selector):
                         if req["route"] == "direct":
                             selector = handles[selector] if type(selector) is int and 0 <= selector < len(handles) else None
                         if selector not in grants[role]:
                             return {"denied": True}
-                        key, ctx, packet = records[selector]
-                        payload = open_region(key, ctx, packet)
-                        return dict(payload, page=ctx.page, bounds=ctx.bounds, document=ctx.document, rev=1)
+                        return load(selector, grants[role])
                     if "keys" in req and len(req["keys"]) == 16:
                         reply = {"items":[read_field(k) for k in req["keys"]]}
                     elif "key" in req:
