@@ -8,6 +8,7 @@ only its disclosed input. This process boundary is not an OS sandbox.
 import argparse
 import base64
 from dataclasses import asdict, dataclass, replace
+from itertools import combinations
 import json
 from pathlib import Path
 import secrets
@@ -100,10 +101,10 @@ class Broker:
             cache_key = (token, handle, encoded)
             payload = self.cache.get(cache_key)
             if payload is None:
-                payload = open_region(self.keys[handle], context, encoded)
+                payload = canonical(open_region(self.keys[handle], context, encoded))
                 self.decryptions += 1
                 staged[cache_key] = payload
-            view.append({"source": asdict(context), "payload": payload})
+            view.append({"source": asdict(context), "payload": json.loads(payload)})
         self.cache.update(staged)
         return view
 
@@ -227,7 +228,7 @@ def run_experiment(report):
     verify("revocation cleared the session cache", all(key[0] != supplier for key in broker.cache))
     replacement = broker.issue_session(allowed)
     replayed = broker.read(replacement, allowed, package)
-    supplier_cache = [value for key, value in broker.cache.items() if key[0] == replacement]
+    supplier_cache = [json.loads(value) for key, value in broker.cache.items() if key[0] == replacement]
     visible = canonical({"package": package, "view": replayed, "answer": restricted_answer, "cache": supplier_cache})
     canaries = [regions[name]["value"] for name in ("price", "customer", "bank")]
     verify("public package and supplier artifacts contain no protected canary strings",
@@ -235,6 +236,43 @@ def run_experiment(report):
     verify("public manifest contains only opaque handles and equally sized encrypted packets",
            all(len(name) == 32 and set(name) <= set("0123456789abcdef") for name in package) and
            {len(base64.b64decode(packet)) for packet in package.values()} == {PADDED_BYTES + 28})
+
+    # Callers own their views. Editing one must never modify authenticated cache data.
+    value_entry = next(item for item in replayed if item["source"]["region"] == handle)
+    value_entry["payload"]["value"] = -1
+    reads_before = broker.decryptions
+    restored = broker.read(replacement, [handle], package)
+    verify("caller mutation cannot alter a later cached answer",
+           restored[0]["payload"]["value"] == 42.7 and broker.decryptions == reads_before)
+
+    # Exhaust the disclosure choices for this fixture using the same answer function
+    # as the subprocess. Check exact answers, refusal, and broker authorization.
+    subset_count = successful = 0
+    required = set(allowed)
+    for size in range(len(regions) + 1):
+        for subset in combinations(broker.contexts, size):
+            subset_count += 1
+            selection = broker.read(owner, subset, package) if subset else []
+            try:
+                result = answer(selection)
+            except ValueError as error:
+                if str(error) != "Insufficient chart context" or required.issubset(subset):
+                    raise
+            else:
+                if result["answer"] != expected or not required.issubset(subset):
+                    raise AssertionError("Incorrect answer for disclosure subset")
+                successful += 1
+            try:
+                broker.read(replacement, subset, package)
+            except Denied:
+                if subset and set(subset) <= required:
+                    raise AssertionError("Authorized subset denied")
+            else:
+                if not subset or not set(subset) <= required:
+                    raise AssertionError("Unauthorized subset released")
+    verify("all 256 subsets follow the disclosure and answer rules",
+           subset_count == 256 and successful == 8)
+    report["subset_trials"] = {"tested": subset_count, "sufficient": successful}
 
     full_bytes, restricted_bytes = len(canonical(full_view)), len(canonical(view))
     report.update({
