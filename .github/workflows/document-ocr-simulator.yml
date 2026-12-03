@@ -1,0 +1,99 @@
+name: Document OCR simulator
+
+on:
+  pull_request:
+    paths:
+      - "experiments/document-ocr-simulator/**"
+      - ".github/workflows/document-ocr-simulator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  logic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture dependency and validation diagnostics
+        id: validation
+        shell: bash
+        run: |
+          set +e
+          (
+            set -euo pipefail
+            python3 --version
+            python3 -m venv "$RUNNER_TEMP/ocr-venv"
+            source "$RUNNER_TEMP/ocr-venv/bin/activate"
+            python -m pip install -r experiments/document-ocr-simulator/requirements.txt
+            python -B experiments/document-ocr-simulator/scripts/check-logic.py
+            python - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("experiments/document-ocr-simulator")
+          source = (root / "document_ocr_simulator_handoff.md").read_text().partition("## Embedded source code\n")[2]
+          blocks = re.findall(r"^### `([^`]+)`\n\n```[^\n]*\n(.*?)^```$", source, re.M | re.S)
+          expected = {"assets/harness/bench.gd", "assets/harness/bridge.py", "assets/harness/project.godot",
+                      "assets/harness/run.sh", "assets/harness/scene.tscn", "scripts/check-logic.py",
+                      "scripts/compare-logs.py", "scripts/run-ab.sh"}
+          if len(blocks) != 8 or {path for path, _ in blocks} != expected:
+              raise SystemExit("FAIL handoff must contain exactly the eight executable source files")
+          for name, content in blocks:
+              if (root / name).read_bytes() != content.encode("utf-8"):
+                  raise SystemExit(f"FAIL embedded source differs from {name}")
+          print("PASS all eight embedded sources match executable files")
+          PY
+          ) 2>&1 | tee "$RUNNER_TEMP/document-ocr.log"
+          result=${PIPESTATUS[0]}
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Publish one updated PR diagnostic
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          VALIDATION_EXIT_CODE: ${{ steps.validation.outputs.exit_code }}
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- document-ocr-simulator-ci-v1 -->';
+            const path = process.env.RUNNER_TEMP + '/document-ocr.log';
+            const log = fs.existsSync(path) ? fs.readFileSync(path, 'utf8') : 'Validation did not start. Inspect the checkout or runner failure.';
+            const passed = process.env.VALIDATION_EXIT_CODE === '0';
+            const lines = log.split('\n');
+            const errors = lines.filter(line => /error|fail|exception|traceback|assert|missing|not found/i.test(line));
+            const diagnostic = passed ? lines.slice(-15).join('\n') : [...errors.slice(-20), ...lines.slice(-65)].join('\n');
+            const run = `${process.env.GITHUB_SERVER_URL}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `${marker}\n## Document OCR simulator ${passed ? 'PASS' : 'FAIL'}\n\nCPU logic and handoff source validation.\n\n~~~text\n${diagnostic.slice(-10000).replace(/~~~/g, '~~~ ')}\n~~~\n\n[Workflow run](${run})`;
+            await core.summary.addRaw(body.replace(marker, '')).write();
+            if (context.eventName !== 'pull_request') return;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const previous = comments.find(comment => comment.user?.login === 'github-actions[bot]' && comment.body?.includes(marker));
+            if (previous) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+      - name: Preserve diagnostic log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: document-ocr-diagnostic
+          path: ${{ runner.temp }}/document-ocr.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Enforce validation result
+        if: always()
+        shell: bash
+        env:
+          VALIDATION_EXIT_CODE: ${{ steps.validation.outputs.exit_code }}
+        run: |
+          if [[ ! "$VALIDATION_EXIT_CODE" =~ ^[0-9]+$ ]]; then
+            echo "Validation did not produce an exit code. See the diagnostic comment."
+            exit 1
+          fi
+          exit "$VALIDATION_EXIT_CODE"
