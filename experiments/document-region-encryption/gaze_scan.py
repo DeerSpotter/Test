@@ -59,7 +59,38 @@ def sheet_read(crops):
     return [" ".join(line) for line in lines]
 
 
-def extract(state, points, engine, grants):
+def focus(crop, scale):
+    # Trim only pure white margins. Never pull pixels from neighboring fields.
+    box = ImageOps.invert(crop).getbbox()
+    if box is None:
+        return None
+    ink = crop.crop(box)
+    enlarged = ink.resize((ink.width*scale, ink.height*scale), Image.Resampling.LANCZOS)
+    return ImageOps.expand(enlarged, 8, fill=255)
+
+
+def local_reader(api):
+    # Identical crops within this document share recognition, never permissions.
+    cache = {}
+
+    def recognize(crops, scale=2):
+        lines = []
+        for crop in crops:
+            image = focus(crop, scale)
+            if image is None:
+                lines.append("")
+                continue
+            key = (image.size, image.tobytes())
+            if key not in cache:
+                api.SetImage(image)
+                cache[key] = api.GetUTF8Text().strip()
+            lines.append(cache[key])
+        return lines
+    return recognize
+
+
+def extract(state, points, engine, grants, api=None):
+    recognize = local_reader(api) if api is not None else sheet_read
     digest,regions = state
     selected = []
     for handle,page,x,y in points:
@@ -72,10 +103,11 @@ def extract(state, points, engine, grants):
         if index not in headers:
             headers[index] = [image.crop((0,rows[0][0],image.width,rows[0][1]))]
             headers[index].extend(image.crop((a,rows[1][0],b,rows[1][1])) for a,b in columns)
-    lines = iter(sheet_read([crop for group in headers.values() for crop in group]))
+    header_crops = [crop for group in headers.values() for crop in group]
+    lines = iter(recognize(header_crops, scale=3) if api is not None else recognize(header_crops))
     lookup = {}
     for index in headers:
-        title = re.fullmatch(r"Document (\w+) Revision (\w+)",next(lines))
+        title = re.fullmatch(r"Document (\w+) Revision *(\w+)",next(lines))
         labels = [next(lines) for _ in range(3)]
         if title and sorted(labels)==["Pressure","Private","Station"]:
             lookup[index] = (title.groups(),labels)
@@ -92,20 +124,30 @@ def extract(state, points, engine, grants):
             return left,box[1],right,box[3]
         rect = bounds("Pressure")
         pending.append((index,identity,rect,image.crop(bounds("Station")),image.crop(rect)))
-    lines = iter(sheet_read([crop for item in pending for crop in item[-2:]]))
+    lines = iter(recognize([crop for item in pending for crop in item[-2:]]))
     candidates = []
     counts = Counter()
     for index,identity,rect,station_crop,pressure in pending:
         station,reading = next(lines),next(lines)
         request = (*identity,station)
         counts[request] += 1
-        match = re.fullmatch(r"(-?\d+\.\d{2})\s*(k?Pa)",reading)
-        if request not in grants or not match:
+        if request not in grants:
             continue
-        value,unit = match.groups()
-        check = rapid_read(engine,ImageOps.expand(pressure,4,fill=255)).replace(" ","")
-        if check != value+unit:
+        first = reading.replace(" ", "")
+        check = rapid_read(engine, ImageOps.expand(pressure, 4, fill=255)).replace(" ", "")
+        if api is not None and first != check:
+            zoom = focus(pressure, 3)
+            if zoom is None:
+                continue
+            retry = recognize([pressure], scale=3)[0].replace(" ", "")
+            independent = rapid_read(engine, zoom).replace(" ", "")
+            if retry != independent or retry not in (first, check):
+                continue
+            first = check = retry
+        match = re.fullmatch(r"(-?\d+\.\d{2})(k?Pa)", first)
+        if not match or first != check:
             continue
+        value, unit = match.groups()
         candidates.append((request,index,rect,value,unit))
     fields = []
     for request,index,rect,value,unit in candidates:
