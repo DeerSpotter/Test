@@ -1,5 +1,7 @@
 """Time all pressure fields of paired native and image-only PDFs through Godot."""
+import argparse
 import hashlib
+import gaze_scan
 import json
 import math
 from pathlib import Path
@@ -76,6 +78,9 @@ def process(path, engine, grants):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--full-page", action="store_true")
+    args = parser.parse_args()
     onnxruntime.disable_telemetry_events()
     start = perf_counter()
     engine = RapidOCR(intra_op_num_threads=2,inter_op_num_threads=1)
@@ -88,14 +93,24 @@ def main():
         class Handler(socketserver.StreamRequestHandler):
             def handle(self):
                 self.request.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+                pending = {}
                 while header := self.rfile.read(4):
                     size, = struct.unpack("<I",header)
-                    if size > 512:
+                    if size > 65536:
                         raise ValueError("Invalid request size")
                     req = json.loads(self.rfile.read(size))
                     if req["session"] != session:
                         raise PermissionError("Invalid session")
-                    reply = canonical(process(jobs[req["job"]][0],engine,grants))
+                    job = req["job"]
+                    path, scan, _ = jobs[job]
+                    if not args.full_page and scan:
+                        if "points" in req:
+                            reply = canonical(gaze_scan.extract(pending.pop(job),req["points"],engine,grants))
+                        else:
+                            svg, pending[job] = gaze_scan.prepare_map(path)
+                            reply = canonical({"svg":svg})
+                    else:
+                        reply = canonical(process(path,engine,grants))
                     self.wfile.write(struct.pack("<I",len(reply))+reply)
         with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
             threading.Thread(target=server.serve_forever,daemon=True).start()
