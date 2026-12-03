@@ -26,12 +26,14 @@ def intersects(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
-def real_fields(path):
+def real_fields(path, split="testing_data"):
+    if split not in {"training_data", "testing_data"}:
+        raise ValueError("Unknown FUNSD split")
     if hashlib.sha256(path.read_bytes()).hexdigest() != ARCHIVE_SHA:
         raise ValueError("FUNSD archive checksum mismatch")
     with ZipFile(path) as archive:
         for name in sorted(archive.namelist()):
-            if not name.startswith("dataset/testing_data/annotations/") or not name.endswith(".json"):
+            if not name.startswith(f"dataset/{split}/annotations/") or not name.endswith(".json"):
                 continue
             form = json.loads(archive.read(name))["form"]
             image_name = name.replace("/annotations/", "/images/")[:-5]+".png"
