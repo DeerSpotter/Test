@@ -28,7 +28,7 @@ def render(page):
     return Image.frombytes("L", (pix.width, pix.height), pix.samples)
 
 
-def fixture(rng, gap):
+def fixture(rng, gap, distinct=False):
     doc = fitz.open()
     page = doc.new_page(width=680, height=220)
     labels = rng.sample(["Alpha", "Bravo", "Delta", "Gamma"], 3)
@@ -39,7 +39,8 @@ def fixture(rng, gap):
         y = 55 + i * 58 + rng.randrange(-5, 6)
         size = rng.choice([18, 20, 22])
         unit = rng.choice(["Pa", "mm", "Hz"])
-        field = value + " " + unit
+        row_value = f"{float(value) + i:.1f}" if distinct else value
+        field = row_value + " " + unit
         x = rng.randrange(205, 230)
         page.insert_text((30, y), label, fontsize=size)
         page.insert_text((x, y), field, fontsize=size)
@@ -148,9 +149,57 @@ def benchmark(n, seed):
             "median_ms": {k: round(statistics.median(v)*1000,1) for k,v in times.items()}}
 
 
+def structured_read(boxes, label, grants):
+    """Trusted lookup for rows with a decimal, known unit and five-digit private field."""
+    if label not in grants:
+        raise PermissionError(label)
+    anchors = [w for w in boxes if w[0] == label]
+    if len(anchors) != 1:
+        return None
+    _, left, top, right, bottom = anchors[0]
+    row = sorted((w for w in boxes if w[1] >= right and top <= (w[2]+w[4])/2 <= bottom),
+                 key=lambda w: w[1])
+    line = " ".join(w[0] for w in row)
+    match = re.fullmatch(r"([0-9]+\.[0-9]) *(Pa|mm|Hz) *[0-9]{5}", line)
+    if match is None:
+        return None
+    # The coordinates identify the label. A merged OCR box may contain private pixels.
+    return {"value": match[1], "unit": match[2], "label_bounds": [left, top, right, bottom]}
+
+
+def compare_recovery(n, seed, distinct):
+    rng = random.Random(seed)
+    scores = Counter()
+    for i in range(n):
+        _, image, label, expected, _ = fixture(rng, [0, 2, 8, 16][i % 4], distinct)
+        boxes = words("scan", image)
+        box = locate(boxes, label)
+        result = structured_read(boxes, label, {label})
+        if box is None:
+            scores["baseline_abstain"] += 1
+        else:
+            tokens = sorted((w for w in boxes if box[0] <= w[1] and w[3] <= box[2]
+                             and box[1] <= w[2] and w[4] <= box[3]), key=lambda w: w[1])
+            scores["baseline_exact" if " ".join(w[0] for w in tokens) == expected else "baseline_wrong"] += 1
+        if result is None:
+            scores["abstain"] += 1
+        elif result["value"] + " " + result["unit"] == expected:
+            scores["exact"] += 1
+            if box is None:
+                scores["recovered"] += 1
+        else:
+            scores["wrong"] += 1
+    return dict(scores)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--pages", type=int, default=24)
     parser.add_argument("--seed", type=int, default=417892)
+    parser.add_argument("--recovery", action="store_true")
     args = parser.parse_args()
+    if args.recovery:
+        print(json.dumps({"original": compare_recovery(24, 417892, False),
+                          "distinct": compare_recovery(args.pages, args.seed, True)}, indent=2))
+        raise SystemExit(0)
     print(json.dumps(benchmark(args.pages, args.seed), indent=2))
