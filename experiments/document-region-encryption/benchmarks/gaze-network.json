@@ -1,0 +1,341 @@
+{
+  "python": "3.12.16",
+  "fitz": "1.26.6",
+  "crypto": "50.0.0",
+  "pages_each": 192,
+  "source_sha256": "ef8cb3bde232fcb9edbf42fcce6b0724fc0d7a6696206e5b3a76fc6ced1bb274",
+  "documents": {
+    "drawing": {
+      "pdf_bytes": 407249,
+      "raster_bytes": 201326592,
+      "encrypted_bytes": 14299974,
+      "runs": [
+        {
+          "mode": "online_gaze",
+          "concurrency": 32,
+          "users": 2048,
+          "seconds": 2.06697379000002,
+          "users_s": 990.8204980189807,
+          "loopback_tx": 37515096,
+          "application_bytes": {
+            "store": 32972632,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 5.5599359999973785,
+          "median_session_ms": 26.690636000068935,
+          "p95_session_ms": 41.01185199999691
+        },
+        {
+          "mode": "split_gaze",
+          "concurrency": 32,
+          "users": 2048,
+          "seconds": 3.944517006000069,
+          "users_s": 519.2017164293509,
+          "loopback_tx": 72308184,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 32972632,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 6.358869000052891,
+          "median_session_ms": 54.581665499995324,
+          "p95_session_ms": 72.72702999989633
+        },
+        {
+          "mode": "split_page",
+          "concurrency": 32,
+          "users": 2048,
+          "seconds": 9.018076865000012,
+          "users_s": 227.09941716603424,
+          "loopback_tx": 196313597,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 153581871,
+            "authority": 4747264
+          },
+          "verified_tiles": 131072,
+          "denials_checked": 2,
+          "median_step_ms": 0.007651999965219147,
+          "median_session_ms": 87.1617524999806,
+          "p95_session_ms": 134.11200799998824
+        },
+        {
+          "mode": "online_gaze",
+          "concurrency": 256,
+          "users": 2048,
+          "seconds": 2.352940925999974,
+          "users_s": 870.4000926540996,
+          "loopback_tx": 38260972,
+          "application_bytes": {
+            "store": 32972632,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 50.233651499979715,
+          "median_session_ms": 259.25019950000205,
+          "p95_session_ms": 285.5888619999405
+        },
+        {
+          "mode": "split_gaze",
+          "concurrency": 256,
+          "users": 2048,
+          "seconds": 4.333759665999992,
+          "users_s": 472.56889117948697,
+          "loopback_tx": 73463624,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 32972632,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 59.82569750000266,
+          "median_session_ms": 479.41175550005255,
+          "p95_session_ms": 527.0581290000109
+        },
+        {
+          "mode": "split_page",
+          "concurrency": 256,
+          "users": 2048,
+          "seconds": 9.218098172000055,
+          "users_s": 222.1716412416602,
+          "loopback_tx": 221701162,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 153581871,
+            "authority": 4747264
+          },
+          "verified_tiles": 131072,
+          "denials_checked": 2,
+          "median_step_ms": 0.007428499998241023,
+          "median_session_ms": 666.4945800000055,
+          "p95_session_ms": 1124.9010860000226
+        },
+        {
+          "mode": "online_gaze",
+          "concurrency": 2048,
+          "users": 2048,
+          "seconds": 3.135318987000005,
+          "users_s": 653.2030739110236,
+          "loopback_tx": 39219032,
+          "application_bytes": {
+            "store": 32972632,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 680.5927995000616,
+          "median_session_ms": 2805.885850499976,
+          "p95_session_ms": 2900.4368500000055
+        },
+        {
+          "mode": "split_gaze",
+          "concurrency": 2048,
+          "users": 2048,
+          "seconds": 4.364903292999998,
+          "users_s": 469.1971075932841,
+          "loopback_tx": 74221400,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 32972632,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 489.7022734999723,
+          "median_session_ms": 3937.909617500054,
+          "p95_session_ms": 4011.627740999984
+        },
+        {
+          "mode": "split_page",
+          "concurrency": 2048,
+          "users": 2048,
+          "seconds": 9.57116418999999,
+          "users_s": 213.97605968767755,
+          "loopback_tx": 222105239,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 153581871,
+            "authority": 4747264
+          },
+          "verified_tiles": 131072,
+          "denials_checked": 2,
+          "median_step_ms": 0.007630499965216586,
+          "median_session_ms": 5892.689860000019,
+          "p95_session_ms": 8848.350933999995
+        }
+      ]
+    },
+    "ledger": {
+      "pdf_bytes": 658009,
+      "raster_bytes": 201326592,
+      "encrypted_bytes": 16948489,
+      "runs": [
+        {
+          "mode": "online_gaze",
+          "concurrency": 32,
+          "users": 2048,
+          "seconds": 1.9453760139999758,
+          "users_s": 1052.7527764614586,
+          "loopback_tx": 33068511,
+          "application_bytes": {
+            "store": 28526047,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 5.184755499954008,
+          "median_session_ms": 25.849878000030913,
+          "p95_session_ms": 37.66296300000249
+        },
+        {
+          "mode": "split_gaze",
+          "concurrency": 32,
+          "users": 2048,
+          "seconds": 4.169745419000037,
+          "users_s": 491.15708375576054,
+          "loopback_tx": 67874223,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 28526047,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 6.30237199993644,
+          "median_session_ms": 54.5036534999781,
+          "p95_session_ms": 87.29450900000302
+        },
+        {
+          "mode": "split_page",
+          "concurrency": 32,
+          "users": 2048,
+          "seconds": 9.115502988999992,
+          "users_s": 224.67218786186518,
+          "loopback_tx": 225582681,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 181840404,
+            "authority": 4747264
+          },
+          "verified_tiles": 131072,
+          "denials_checked": 2,
+          "median_step_ms": 0.008164500002294517,
+          "median_session_ms": 89.5365814999991,
+          "p95_session_ms": 136.82353399997282
+        },
+        {
+          "mode": "online_gaze",
+          "concurrency": 256,
+          "users": 2048,
+          "seconds": 2.4071521930000017,
+          "users_s": 850.7978872111136,
+          "loopback_tx": 33636791,
+          "application_bytes": {
+            "store": 28526047,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 52.09156950002125,
+          "median_session_ms": 257.9343795,
+          "p95_session_ms": 340.61794000001555
+        },
+        {
+          "mode": "split_gaze",
+          "concurrency": 256,
+          "users": 2048,
+          "seconds": 4.106899262999946,
+          "users_s": 498.67305449903046,
+          "loopback_tx": 68893643,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 28526047,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 51.87709849997191,
+          "median_session_ms": 463.3564949999709,
+          "p95_session_ms": 484.4650239999737
+        },
+        {
+          "mode": "split_page",
+          "concurrency": 256,
+          "users": 2048,
+          "seconds": 8.663668475000009,
+          "users_s": 236.38947010838822,
+          "loopback_tx": 271688984,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 181840404,
+            "authority": 4747264
+          },
+          "verified_tiles": 131072,
+          "denials_checked": 2,
+          "median_step_ms": 0.007300999982362555,
+          "median_session_ms": 680.6638559999669,
+          "p95_session_ms": 1041.3987570000245
+        },
+        {
+          "mode": "online_gaze",
+          "concurrency": 2048,
+          "users": 2048,
+          "seconds": 2.556708169999979,
+          "users_s": 801.0300213496861,
+          "loopback_tx": 34772447,
+          "application_bytes": {
+            "store": 28526047,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 438.49706449998394,
+          "median_session_ms": 2271.7685165000034,
+          "p95_session_ms": 2358.7318130000767
+        },
+        {
+          "mode": "split_gaze",
+          "concurrency": 2048,
+          "users": 2048,
+          "seconds": 4.708161108000013,
+          "users_s": 434.98936273019194,
+          "loopback_tx": 69774815,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 28526047,
+            "authority": 851968
+          },
+          "verified_tiles": 20480,
+          "denials_checked": 2,
+          "median_step_ms": 553.9656200000422,
+          "median_session_ms": 4147.299717500005,
+          "p95_session_ms": 4326.417320000019
+        },
+        {
+          "mode": "split_page",
+          "concurrency": 2048,
+          "users": 2048,
+          "seconds": 10.521696936000012,
+          "users_s": 194.64540866908672,
+          "loopback_tx": 272056632,
+          "application_bytes": {
+            "setup": 33583104,
+            "store": 181840404,
+            "authority": 4747264
+          },
+          "verified_tiles": 131072,
+          "denials_checked": 2,
+          "median_step_ms": 0.007518999950661964,
+          "median_session_ms": 6755.523212499952,
+          "p95_session_ms": 9812.540397999896
+        }
+      ]
+    }
+  }
+}
