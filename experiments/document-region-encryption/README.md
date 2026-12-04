@@ -1,5 +1,7 @@
 # RegionVault · development preview
 
+[RSA distribution benchmark and reproduction steps](benchmarks/spatial-rsa.md).
+
 [Install the package, import documents, configure MCP and migrate archives](REGIONVAULT.md). The sections below document the individual experiments and their separate measurements.
 
 ## Original broker fixture
