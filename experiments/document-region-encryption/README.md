@@ -6,6 +6,15 @@ The synthetic document has eight presegmented regions. Five describe a pressure-
 
 ## Persistent encrypted archive
 
+New imports default to v2. Older archives open directly. Use `--format-version 1` at import for the original encoding. Keep the trusted receipt and grants associated with each archive. Reimport creates new handles.
+
+V2 packs the ordered 128-bit handles once in the encrypted manifest and indexes ciphertext by position. Native word records use UTF-8, a page number and four double-precision coordinates. Other records retain JSON encoding. Each field keeps its own wrapped key and authenticated handle. Padding uses 64-byte buckets instead of 256, revealing finer record length ranges.
+
+Run `python compare_archives.py INPUT.pdf` for three runs per format, including exact field comparisons and both Godot roles. On the STM32H7 schematic all 2,879 words, pages and bounds matched in every run. Median archive size fell from 1,323,008 to 491,520 bytes. The source PDF includes graphics outside the extracted text archive. Owner median lookup times were 63 and 57 µs respectively, with substantial run-to-run variation. The client map still uses the original opaque handles.
+
+[Comparison script](compare_archives.py) · [Six local runs](benchmarks/archive-comparison.json)
+
+
 [Importer and read-only store](region_store.py) · [Two-role Godot demo](persistent_demo.py) · [Tests](test_region_store.py) · [Recorded CPU run](benchmarks/persistent-store.json)
 
 From this directory, install the pinned cryptography dependency, PyMuPDF and Godot 4. Use separate private key and archive directories outside the checkout. Supply your own PDF path and trusted revision label.
@@ -26,7 +35,7 @@ Keep the receipt in trusted storage. Preserve the key separately. Creation refus
 
 The importer extracts selectable words and coordinates. Image-only pages require separate extraction. The archive represents extracted content and cannot reconstruct the original PDF. Keep the source in protected storage. The local benchmark gives both roles the same handles, grants the owner all words and grants the supplier alternating words. This scripted policy tests routing. Production use needs reviewed semantic groups, identity, managed keys and a trusted current-revision registry.
 
-In the recorded run, the importer exited and its temporary source copy was removed before a fresh service started. The public STM32H7 schematic yielded 2,879 records in 133 ms. Reopening took 1.73 ms inside the service. Owner median lookup was 97 microseconds, or 27.94 microseconds per field in batches of 16. The archive occupied 1,318,912 bytes for a 663,333-byte source. The shared handle map was 100,798 bytes. Timings are local observations.
+In the original v1 run, the importer exited and its temporary source copy was removed before a fresh service started. The public STM32H7 schematic yielded 2,879 records in 133 ms. Reopening took 1.73 ms inside the service. Owner median lookup was 97 microseconds, or 27.94 microseconds per field in batches of 16. The archive occupied 1,318,912 bytes for a 663,333-byte source. The shared handle map was 100,798 bytes. Timings are local observations.
 
 ## Full-document extraction
 

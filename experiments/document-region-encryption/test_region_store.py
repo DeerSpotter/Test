@@ -44,7 +44,7 @@ class PersistentRegions(unittest.TestCase):
         with closing(Store(self.path, self.master, self.id, "B")) as store:
             first, second = store.handles
         with closing(sqlite3.connect(self.path)) as db, db:
-            db.execute("UPDATE records SET (wrapped,packet)=(SELECT wrapped,packet FROM records WHERE handle=?) WHERE handle=?", (second,first))
+            db.execute("UPDATE records SET (wrapped,packet)=(SELECT wrapped,packet FROM records WHERE handle=?) WHERE handle=?", (2,1))
         with closing(Store(self.path, self.master, self.id, "B")) as store:
             self.assertRaises(InvalidTag, store.read, first, {first})
 
@@ -55,3 +55,17 @@ class PersistentRegions(unittest.TestCase):
         other = self.path.with_name("empty")
         self.assertRaises(ValueError, build, other, self.master, "source", "A", [])
         self.assertFalse(other.exists())
+
+
+    def test_formats_preserve_fields(self):
+        fields = self.fields + [
+            dict(value="−5.13 µPa", page=7, bounds=[0.01, 1.125, 10.123456789, 20.0]),
+            dict(value="long" * 300, unit="Pa", revision="B"),
+        ]
+        for version in (1, 2):
+            path = self.path.with_name(str(version))
+            receipt = build(path, self.master, "source", "B", fields, version)
+            with closing(Store(path, self.master, receipt["archive"], "B")) as store:
+                for handle, expected in zip(store.handles, fields, strict=True):
+                    record = store.read(handle, {handle})
+                    self.assertEqual(record, dict(expected, document="source", rev="B", region=handle))
