@@ -11,6 +11,8 @@ These instructions apply to this experiment and its subdirectories. Follow the u
 
 ## Research objective
 
+Read the [developer invitation](DEVELOPERS.md) for the original design question and a suggested first fixture.
+
 Read [use cases and pilot criteria](USE_CASES.md) before selecting a workload. Treat the catalog as proposed applications. Record the role, requested evidence, prohibited regions and expected abstentions. Keep benchmarks stopped until authorized.
 
 Give a reader the minimum authorized document content needed for its actual task, with enough context to interpret it. Preserve labels, units, signs, conditions, provenance and revision. Treat permission, an explicit request and a prediction as three distinct events.

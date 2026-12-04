@@ -1,3 +1,13 @@
+# RegionVault · development preview
+
+**How little of a document does an AI need to see to give you an answer you can trust?**
+
+RegionVault began with a tiny character in a simulation. Imagine dropping that character onto a blueprint and asking it to find one measurement. Where should it look? How would it know which units apply? Could it bring back the answer while the rest of the drawing stays encrypted?
+
+That last question is why this project exists.
+
+[Read the invitation to future developers](DEVELOPERS.md) · [Explore 14 use cases](USE_CASES.md)
+
 **Future agents:** Read the [RegionVault handoff and execution instructions](AGENTS.md) before continuing.
 
 [Practical use cases, engineering pilot and validation criteria](USE_CASES.md).
@@ -7,8 +17,6 @@
 [Eight randomized ciphertext only prefetch trials](benchmarks/predictive-divergent.md).
 
 [Divergent task results](benchmarks/divergent.md).
-
-# RegionVault · development preview
 
 **[Full findings](FINDINGS.md) · [Download the PDF](FINDINGS.pdf)**
 
