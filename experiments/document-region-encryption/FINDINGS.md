@@ -151,3 +151,12 @@ Withdrawal can block future responses. It cannot recall released keys, pixels, s
 ### Reproduction
 
 Use the linked study guides for dependencies, source hashes, commands and raw JSON. Run the network driver separately in default, --demand and --predict modes. Compare within each study. Configurations were timed once, so small differences may reflect scheduling. No single run combines all subsystems.
+
+
+## 7. Divergent tasks
+
+A new branching workload tested the earlier prediction result. The trace begins with two horizontal views, then half of users turn down while the other half continue horizontally. The predictor extrapolates the initial direction.
+
+At 32 concurrent users, the median wait fell by about 0.2 ms, with 6.7 MiB more traffic. At 2,048 concurrent users, median and p95 waits increased, traffic rose 16–22%, and throughput fell. Each predictive run decrypted two tiles per user that were never viewed. This supports demand retrieval for branching work. Keep any future prediction conservative and key shares demand gated.
+
+The first run failed because the generated path could leave its page bounds. It was discarded. The corrected trace stayed in bounds. Four conditions passed tile and denial checks. Results are single-run synthetic loopback measurements. See [full results](benchmarks/divergent.md).

@@ -143,6 +143,8 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                 u, *ids = struct.unpack("!%dI" % (len(msg) // 4), msg)
                 w.write(frame(serve(role, u, ids)))
                 await w.drain()
+        except a.IncompleteReadError:
+            pass
         finally:
             w.close()
             await w.wait_closed()
@@ -220,8 +222,13 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                 seen = set()
                 pending = None
                 previous = None
-                x0, y0 = u % 4, (u // 5) % 7
+                x0, y0 = u % 4, (u // 5) % 5
                 path = [(x0 + n, y0) for n in range(4)]
+                if trace == "divergent":
+                    if u % 2:
+                        path[2:] = [(x0, y0 + 1), (x0, y0 + 2)]
+                    else:
+                        path[2:] = [(x0 + 1, y0), (x0 + 2, y0)]
                 if trace == "turn_jump":
                     path[2] = (x0 + 1, y0 + 1 if y0 < 6 else y0 - 1)
                     path[3] = (6 - x0, 6 - y0)
@@ -326,7 +333,7 @@ async def main():
             d = report["documents"][kind] = dict(**data[-1], runs=[])
             if "--predict" in sys.argv[2:]:
                 for limit in (32, 2048):
-                    for trace in ("straight", "turn_jump"):
+                    for trace in ("straight", "turn_jump", "divergent"):
                         for predict in (False, True):
                             result = await bench(kind, data, "split_demand", limit, trace, predict)
                             d["runs"].append(result)

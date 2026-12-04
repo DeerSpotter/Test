@@ -1,3 +1,5 @@
+[Divergent task results](benchmarks/divergent.md).
+
 # RegionVault · development preview
 
 **[Full findings](FINDINGS.md) · [Download the PDF](FINDINGS.pdf)**
