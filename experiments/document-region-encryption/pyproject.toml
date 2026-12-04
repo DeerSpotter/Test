@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regionvault"
+version = "0.1.0.dev1"
+description = "Encrypted document regions with scoped group reads for AI clients"
+readme = "REGIONVAULT.md"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=42"]
+
+[project.optional-dependencies]
+pdf = ["PyMuPDF==1.26.6"]
+mcp = ["mcp>=1.12,<2"]
+dev = ["pytest>=8"]
+ocr = ["PyMuPDF==1.26.6", "pillow>=10", "numpy>=1.26", "rapidocr-onnxruntime==1.4.4", "tesserocr==2.13.0"]
+
+[project.scripts]
+regionvault = "regionvault.cli:main"
+regionvault-mcp = "regionvault.mcp_server:main"
+
+[tool.setuptools]
+packages = ["regionvault"]

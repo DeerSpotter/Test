@@ -1,0 +1,2035 @@
+{
+  "fields": 250,
+  "pages": 34,
+  "overlap_withheld": 15,
+  "scores": {
+    "tesseract": {
+      "wrong": 174,
+      "exact": 60,
+      "abstained": 16
+    },
+    "rapidocr": {
+      "wrong": 126,
+      "exact": 105,
+      "abstained": 19
+    },
+    "agreement": {
+      "abstained": 147,
+      "wrong": 47,
+      "exact": 56
+    }
+  },
+  "median_call_ms": {
+    "tesseract": 88.42,
+    "rapidocr": 14.83
+  },
+  "regression": {
+    "expected": "70359",
+    "first": "70389",
+    "repeat": "70389",
+    "rapid_degraded": "70359",
+    "rapid_source": "70359"
+  },
+  "cases": [
+    {
+      "page": "82092117",
+      "field": 3,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82092117",
+      "field": 7,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "82092117",
+      "field": 27,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 15,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 16,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 17,
+      "overlapping_neighbor": false,
+      "tesseract": "abstained",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 18,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 19,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 20,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 21,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 54,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 55,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 56,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 57,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 58,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 59,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82200067_0069",
+      "field": 60,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82251504",
+      "field": 0,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82251504",
+      "field": 6,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82252956_2958",
+      "field": 6,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82252956_2958",
+      "field": 7,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82252956_2958",
+      "field": 15,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82252956_2958",
+      "field": 16,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253058_3059",
+      "field": 23,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 8,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 9,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 10,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 11,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 12,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 14,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 15,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 16,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 17,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 18,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 52,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 53,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253245_3247",
+      "field": 54,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 14,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 15,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 16,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 17,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 18,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 19,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 20,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 21,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 22,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 23,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 35,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 36,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 37,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 38,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 39,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 40,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 41,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 72,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 73,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 74,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 75,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 76,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 77,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 78,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 79,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 80,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 81,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 82,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82253362_3364",
+      "field": 83,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82254765",
+      "field": 2,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82254765",
+      "field": 3,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82254765",
+      "field": 4,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82254765",
+      "field": 5,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82254765",
+      "field": 6,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "82254765",
+      "field": 12,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82254765",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82254765",
+      "field": 22,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82254765",
+      "field": 43,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "82562350",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "82562350",
+      "field": 25,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "82837252",
+      "field": 9,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83443897",
+      "field": 8,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83443897",
+      "field": 19,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83443897",
+      "field": 20,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 6,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 7,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 20,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 21,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 23,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 29,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 31,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 32,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 34,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 37,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 38,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 41,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 43,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 44,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83553333_3334",
+      "field": 45,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83573282",
+      "field": 19,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83594639",
+      "field": 4,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83624198",
+      "field": 10,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83624198",
+      "field": 21,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83624198",
+      "field": 22,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83624198",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83624198",
+      "field": 34,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83624198",
+      "field": 35,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 0,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 1,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 2,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 3,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 4,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 5,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 6,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 7,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 8,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 9,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 10,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 11,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 12,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 14,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 15,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 16,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 17,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 27,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 28,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 29,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 31,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 32,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 38,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 39,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 40,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 41,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 42,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 43,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 44,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83641919_1921",
+      "field": 45,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83772145",
+      "field": 8,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83772145",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83823750",
+      "field": 4,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "83823750",
+      "field": 22,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83823750",
+      "field": 23,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83823750",
+      "field": 28,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83823750",
+      "field": 30,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83823750",
+      "field": 31,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "83996357",
+      "field": 7,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83996357",
+      "field": 8,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83996357",
+      "field": 9,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83996357",
+      "field": 23,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83996357",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "83996357",
+      "field": 31,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86075409_5410",
+      "field": 45,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86075409_5410",
+      "field": 46,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86075409_5410",
+      "field": 54,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86075409_5410",
+      "field": 55,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86220490",
+      "field": 14,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86220490",
+      "field": 15,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86220490",
+      "field": 18,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 17,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 18,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 19,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 20,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 21,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 22,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 23,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 28,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 29,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 30,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 31,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 32,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 33,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86230203_0206",
+      "field": 34,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86263525",
+      "field": 6,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "86263525",
+      "field": 20,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86263525",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86263525",
+      "field": 28,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 14,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 50,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 52,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 54,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 56,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 58,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 60,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 62,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 64,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 66,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 68,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 70,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 72,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 74,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 76,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 79,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 81,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "86328049_8050",
+      "field": 83,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 17,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 24,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 45,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 50,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 61,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 62,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 72,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 76,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 83,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "87093315_87093318",
+      "field": 84,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87125460",
+      "field": 24,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87125460",
+      "field": 25,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87137840",
+      "field": 7,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87137840",
+      "field": 33,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87137840",
+      "field": 37,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87147607",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87147607",
+      "field": 14,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87528321",
+      "field": 31,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87528321",
+      "field": 32,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "87528321",
+      "field": 34,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87528321",
+      "field": 55,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87528321",
+      "field": 62,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87528380",
+      "field": 26,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87528380",
+      "field": 47,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 4,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 11,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 12,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 14,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "exact",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 15,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 16,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 17,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 42,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 43,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "87594142_87594144",
+      "field": 44,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "89856243",
+      "field": 12,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "89856243",
+      "field": 13,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 1,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 2,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 7,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 57,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 58,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 65,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 66,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 72,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 73,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "91814768_91814769",
+      "field": 74,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "92380595",
+      "field": 6,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "exact",
+      "agreement": "exact"
+    },
+    {
+      "page": "92380595",
+      "field": 23,
+      "overlapping_neighbor": false,
+      "tesseract": "exact",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "92380595",
+      "field": 36,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "wrong"
+    },
+    {
+      "page": "92380595",
+      "field": 49,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    },
+    {
+      "page": "92380595",
+      "field": 72,
+      "overlapping_neighbor": true,
+      "tesseract": "abstained",
+      "rapidocr": "abstained",
+      "agreement": "abstained"
+    },
+    {
+      "page": "92380595",
+      "field": 79,
+      "overlapping_neighbor": false,
+      "tesseract": "wrong",
+      "rapidocr": "wrong",
+      "agreement": "abstained"
+    }
+  ]
+}

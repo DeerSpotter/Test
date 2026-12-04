@@ -1,0 +1,64 @@
+{
+  "receipt": {
+    "archive": "deffad4cf242f0fd4cadcc17cf60f544",
+    "document": "ef8cb3bde232fcb9edbf42fcce6b0724fc0d7a6696206e5b3a76fc6ced1bb274",
+    "revision": "demo-1",
+    "count": 2879,
+    "import_ms": 133.0,
+    "archive_bytes": 1318912,
+    "pdf_bytes": 663333
+  },
+  "benchmark": {
+    "reopen_ms": 1.729,
+    "records": 2879,
+    "map_payload_bytes": 100798,
+    "owner": {
+      "client_total_ms": 1304.1,
+      "map_setup_us": 2502,
+      "direct": {
+        "samples": 992,
+        "median_us": 92.5,
+        "p95_us": 140
+      },
+      "direct_batch_us_per_field": {
+        "samples": 62,
+        "median_us": 27.8125,
+        "p95_us": 32.4375
+      },
+      "map": {
+        "samples": 992,
+        "median_us": 97.0,
+        "p95_us": 136
+      },
+      "map_batch_us_per_field": {
+        "samples": 62,
+        "median_us": 27.9375,
+        "p95_us": 33.1875
+      }
+    },
+    "supplier": {
+      "client_total_ms": 1001.3,
+      "map_setup_us": 2168,
+      "direct": {
+        "samples": 992,
+        "median_us": 57.0,
+        "p95_us": 86
+      },
+      "direct_batch_us_per_field": {
+        "samples": 62,
+        "median_us": 14.46875,
+        "p95_us": 20.0
+      },
+      "map": {
+        "samples": 992,
+        "median_us": 57.0,
+        "p95_us": 87
+      },
+      "map_batch_us_per_field": {
+        "samples": 62,
+        "median_us": 15.03125,
+        "p95_us": 19.6875
+      }
+    }
+  }
+}

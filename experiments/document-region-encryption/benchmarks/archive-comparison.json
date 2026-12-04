@@ -1,0 +1,366 @@
+{
+  "source_sha256": "ef8cb3bde232fcb9edbf42fcce6b0724fc0d7a6696206e5b3a76fc6ced1bb274",
+  "source_bytes": 663333,
+  "runs": [
+    {
+      "version": 1,
+      "import_ms": 100.31,
+      "bytes": 1323008,
+      "packet_bytes": 918784,
+      "verified": 2879,
+      "godot": {
+        "reopen_ms": 0.821,
+        "records": 2879,
+        "map_payload_bytes": 100798,
+        "owner": {
+          "client_total_ms": 1729.2,
+          "map_setup_us": 2626,
+          "direct": {
+            "samples": 992,
+            "median_us": 63.0,
+            "p95_us": 134
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 33.75,
+            "p95_us": 40.5625
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 63.0,
+            "p95_us": 133
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 32.90625,
+            "p95_us": 38.5
+          }
+        },
+        "supplier": {
+          "client_total_ms": 812.3,
+          "map_setup_us": 1947,
+          "direct": {
+            "samples": 992,
+            "median_us": 58.0,
+            "p95_us": 93
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 16.09375,
+            "p95_us": 25.25
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 58.0,
+            "p95_us": 97
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 17.8125,
+            "p95_us": 27.5625
+          }
+        }
+      }
+    },
+    {
+      "version": 2,
+      "import_ms": 83.14,
+      "bytes": 491520,
+      "packet_bytes": 313536,
+      "verified": 2879,
+      "godot": {
+        "reopen_ms": 0.88,
+        "records": 2879,
+        "map_payload_bytes": 100798,
+        "owner": {
+          "client_total_ms": 995.7,
+          "map_setup_us": 2787,
+          "direct": {
+            "samples": 992,
+            "median_us": 95.0,
+            "p95_us": 139
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 22.9375,
+            "p95_us": 32.8125
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 94.0,
+            "p95_us": 129
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 23.625,
+            "p95_us": 28.9375
+          }
+        },
+        "supplier": {
+          "client_total_ms": 714.3,
+          "map_setup_us": 1926,
+          "direct": {
+            "samples": 992,
+            "median_us": 54.0,
+            "p95_us": 86
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 12.96875,
+            "p95_us": 17.4375
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 54.5,
+            "p95_us": 91
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 13.03125,
+            "p95_us": 17.8125
+          }
+        }
+      }
+    },
+    {
+      "version": 2,
+      "import_ms": 87.82,
+      "bytes": 491520,
+      "packet_bytes": 313536,
+      "verified": 2879,
+      "godot": {
+        "reopen_ms": 0.902,
+        "records": 2879,
+        "map_payload_bytes": 100798,
+        "owner": {
+          "client_total_ms": 1000.6,
+          "map_setup_us": 2264,
+          "direct": {
+            "samples": 992,
+            "median_us": 57.0,
+            "p95_us": 138
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 24.3125,
+            "p95_us": 34.25
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 57.0,
+            "p95_us": 143
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 24.28125,
+            "p95_us": 30.5625
+          }
+        },
+        "supplier": {
+          "client_total_ms": 897.8,
+          "map_setup_us": 2251,
+          "direct": {
+            "samples": 992,
+            "median_us": 94.0,
+            "p95_us": 127
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 19.78125,
+            "p95_us": 23.375
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 94.0,
+            "p95_us": 125
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 20.375,
+            "p95_us": 23.1875
+          }
+        }
+      }
+    },
+    {
+      "version": 1,
+      "import_ms": 88.71,
+      "bytes": 1323008,
+      "packet_bytes": 918784,
+      "verified": 2879,
+      "godot": {
+        "reopen_ms": 0.814,
+        "records": 2879,
+        "map_payload_bytes": 100798,
+        "owner": {
+          "client_total_ms": 895.2,
+          "map_setup_us": 3862,
+          "direct": {
+            "samples": 992,
+            "median_us": 107.0,
+            "p95_us": 142
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 30.40625,
+            "p95_us": 36.875
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 108.0,
+            "p95_us": 149
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 29.3125,
+            "p95_us": 37.6875
+          }
+        },
+        "supplier": {
+          "client_total_ms": 802.5,
+          "map_setup_us": 2277,
+          "direct": {
+            "samples": 992,
+            "median_us": 58.0,
+            "p95_us": 90
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 15.5,
+            "p95_us": 23.125
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 59.0,
+            "p95_us": 83
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 16.0,
+            "p95_us": 26.125
+          }
+        }
+      }
+    },
+    {
+      "version": 1,
+      "import_ms": 90.19,
+      "bytes": 1327104,
+      "packet_bytes": 918784,
+      "verified": 2879,
+      "godot": {
+        "reopen_ms": 0.83,
+        "records": 2879,
+        "map_payload_bytes": 100798,
+        "owner": {
+          "client_total_ms": 803.1,
+          "map_setup_us": 2170,
+          "direct": {
+            "samples": 992,
+            "median_us": 63.0,
+            "p95_us": 128
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 26.53125,
+            "p95_us": 36.4375
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 63.0,
+            "p95_us": 112
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 26.8125,
+            "p95_us": 34.8125
+          }
+        },
+        "supplier": {
+          "client_total_ms": 710.8,
+          "map_setup_us": 2156,
+          "direct": {
+            "samples": 992,
+            "median_us": 58.0,
+            "p95_us": 97
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 14.0625,
+            "p95_us": 17.625
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 57.5,
+            "p95_us": 86
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 15.46875,
+            "p95_us": 19.8125
+          }
+        }
+      }
+    },
+    {
+      "version": 2,
+      "import_ms": 86.24,
+      "bytes": 491520,
+      "packet_bytes": 313536,
+      "verified": 2879,
+      "godot": {
+        "reopen_ms": 1.095,
+        "records": 2879,
+        "map_payload_bytes": 100798,
+        "owner": {
+          "client_total_ms": 808.4,
+          "map_setup_us": 2039,
+          "direct": {
+            "samples": 992,
+            "median_us": 57.0,
+            "p95_us": 136
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 27.375,
+            "p95_us": 39.8125
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 57.0,
+            "p95_us": 128
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 27.21875,
+            "p95_us": 37.0
+          }
+        },
+        "supplier": {
+          "client_total_ms": 894.9,
+          "map_setup_us": 1990,
+          "direct": {
+            "samples": 992,
+            "median_us": 55.0,
+            "p95_us": 104
+          },
+          "direct_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 20.5,
+            "p95_us": 24.125
+          },
+          "map": {
+            "samples": 992,
+            "median_us": 55.0,
+            "p95_us": 117
+          },
+          "map_batch_us_per_field": {
+            "samples": 62,
+            "median_us": 20.71875,
+            "p95_us": 24.4375
+          }
+        }
+      }
+    }
+  ]
+}

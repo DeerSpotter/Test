@@ -1,0 +1,46 @@
+{
+  "mismatches": [
+    {
+      "case": 12,
+      "expected": "-5.13",
+      "first": "-6.13",
+      "second": "-5.13"
+    }
+  ],
+  "scores": {
+    "pdf/valid": {
+      "exact": 24
+    },
+    "pdf/missing": {
+      "abstained": 24
+    },
+    "pdf/denied": {
+      "abstained": 24
+    },
+    "pdf/duplicate": {
+      "abstained": 24
+    },
+    "scan/valid": {
+      "abstained": 1,
+      "exact": 22,
+      "incorrect_release": 1
+    },
+    "scan/verified_valid": {
+      "abstained": 3,
+      "exact": 21
+    },
+    "scan/missing": {
+      "abstained": 24
+    },
+    "scan/denied": {
+      "abstained": 24
+    },
+    "scan/duplicate": {
+      "abstained": 24
+    }
+  },
+  "median_ms_three_page_lookup": {
+    "pdf": 2.6,
+    "scan": 424.2
+  }
+}
