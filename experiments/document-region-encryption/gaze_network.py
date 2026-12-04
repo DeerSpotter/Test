@@ -109,6 +109,10 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
     sessions = []
     checks = 0
 
+    viewed = set()
+    failures = []
+    measuring = True
+
     def serve(role, u, ids):
         if u >= N or u in denied or any(not start(u) <= i < start(u) + 512 for i in ids):
             return b"D"
@@ -116,6 +120,10 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
             # Simulate a trusted issuer. Either request can arrive first.
             selected = []
             for i in ids:
+                if measuring:
+                    counts[role + "_issued"] += 1
+                    if (u, i) not in viewed:
+                        counts[role + "_early"] += 1
                 if (u, i) not in pairs:
                     pad = os.urandom(32)
                     pairs[u, i] = (pad, xor(pad, keys[i]))
@@ -138,13 +146,20 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
 
     async def handler(role, r, w):
         try:
-            while await r.readexactly(1) == b"Q":
+            while True:
+                command = await r.readexactly(1)
+                if command == b"X":
+                    w.write(b"X")
+                    await w.drain()
+                    break
+                if command != b"Q":
+                    raise ValueError(f"Unexpected {role} frame {command!r}")
                 msg = await read(r)
                 u, *ids = struct.unpack("!%dI" % (len(msg) // 4), msg)
                 w.write(frame(serve(role, u, ids)))
                 await w.drain()
-        except a.IncompleteReadError:
-            pass
+        except Exception as exc:
+            failures.append(exc)
         finally:
             w.close()
             await w.wait_closed()
@@ -161,10 +176,13 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
         async with gate:
             t = time.perf_counter()
             sockets = {}
+            stale = []
 
             async def ask(role, ids):
                 if role not in sockets:
-                    sockets[role] = await a.open_connection(*servers[role].sockets[0].getsockname())
+                    sockets[role] = await a.open_connection(
+                        *servers["store" if role == "background" else role].sockets[0].getsockname()
+                    )
                 r, w = sockets[role]
                 msg = b"Q" + frame(b"".join(U.pack(i) for i in [u, *ids]))
                 w.write(msg)
@@ -197,10 +215,10 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
 
                 cipher_cache = {}
 
-                async def get_ciphertexts(ids):
+                async def get_ciphertexts(ids, background=False):
                     missing = [i for i in ids if i not in cipher_cache]
                     if missing:
-                        blocks = await ask("store", missing)
+                        blocks = await ask("background" if background else "store", missing)
                         require(blocks[:1] == b"Y")
                         pos = 1
                         for i in missing:
@@ -213,7 +231,7 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
 
                 async def fetch_cipher(ids):
                     if ids:
-                        await get_ciphertexts(ids)
+                        await get_ciphertexts(ids, True)
                         counts["speculative_cipher_bytes"] += sum(
                             map(len, (cipher_cache[i] for i in ids))
                         )
@@ -224,11 +242,10 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                         if ciphertext_only:
                             await fetch_cipher(ids)
                             return
-                        cipher_records = await get_ciphertexts(ids)
-                        requests = [ask("authority", ids)]
+                        requests = [get_ciphertexts(ids), ask("authority", ids)]
                         if demand:
                             requests.append(ask("setup", ids))
-                        parts, *extra = await a.gather(*requests)
+                        cipher_records, parts, *extra = await a.gather(*requests)
                         if demand:
                             require(extra[0][:1] == b"Y" and len(extra[0]) == 1 + 32 * len(ids))
                             pads = extra[0][1:]
@@ -273,11 +290,12 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                         begin = time.perf_counter()
                     gaze = view(x, y)
                     seen.update(gaze)
+                    viewed.update((u, i) for i in gaze)
                     if pending is not None:
                         if predict == "ciphertext" and not pending_ids.issubset(gaze):
-                            pending.cancel()
-                            await a.gather(pending, return_exceptions=True)
-                            counts["cancelled_prefetches"] += 1
+                            # Foreground has its own socket. Account for late bytes at teardown.
+                            counts["stale_complete" if pending.done() else "stale_inflight"] += 1
+                            stale.append(pending)
                         else:
                             await pending
                         pending = None
@@ -316,16 +334,19 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                         deadline = time.perf_counter() + dwell
                         await a.sleep(dwell)
                         begin = deadline
+                sessions.append((time.perf_counter() - t) * 1000)
+                if stale:
+                    await a.gather(*stale)
                 counts["unused"] += len(cache.keys() - seen)
                 counts["unused_cipher_bytes"] += sum(
                     len(cipher_cache[i]) for i in cipher_cache.keys() - seen
                 )
                 counts["needed"] += len(seen)
-                sessions.append((time.perf_counter() - t) * 1000)
             finally:
                 for r, w in sockets.values():
                     w.write(b"X")
                     await w.drain()
+                    require(await r.readexactly(1) == b"X")
                     w.close()
                     await w.wait_closed()
 
@@ -337,7 +358,16 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
         wire = lo() - before
         if demand:
             require(len(pairs) == checks)
+        measuring = False
+        if demand and trace:
+            require(counts["setup_issued"] == counts["authority_issued"] == checks)
+            if predict is not True and (
+                counts["setup_early"] or counts["authority_early"] or counts["unused"]
+            ):
+                raise RuntimeError(f"Unexpected disclosure: {counts}")
         await user(0, True)
+        if failures:
+            raise ExceptionGroup("TCP handler failures", failures)
         require(len(sessions) == N)
         if trace:
             require(len(waits) == 3 * N and checks == counts["needed"] + counts["unused"])
@@ -349,10 +379,16 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
             dwell_ms=dwell * 1000 if trace else 0,
             prefetched=counts["prefetched"],
             speculative_cipher_bytes=counts["speculative_cipher_bytes"],
-            speculative_key_releases=(
-                0 if predict in (False, "ciphertext") else counts["prefetched"]
+            issuer_counts=(
+                {
+                    k: counts[k]
+                    for k in ("setup_issued", "authority_issued", "setup_early", "authority_early")
+                }
+                if demand and trace
+                else None
             ),
-            cancelled_prefetches=counts["cancelled_prefetches"],
+            stale_completed=counts["stale_complete"],
+            stale_inflight=counts["stale_inflight"],
             unviewed_plaintext_decryptions=counts["unused"],
             unused_ciphertext_bytes=counts["unused_cipher_bytes"],
             median_wait_ms=statistics.median(waits) if waits else None,
@@ -392,18 +428,26 @@ async def main():
             d = report["documents"][kind] = dict(**data[-1], runs=[])
             if "--replicates" in sys.argv[2:]:
                 reps = int(sys.argv[sys.argv.index("--replicates") + 1])
+                limit = int(os.environ.get("RV_CONCURRENCY", "128"))
+                if min(limit, N, reps) < 1:
+                    raise ValueError("Positive concurrency, users and repeats required")
                 rng = random.Random(20261204)
-                cases = [
-                    (trace, mode)
-                    for trace in ("straight", "divergent")
-                    for mode in (False, True, "ciphertext")
-                ]
+                from itertools import permutations
+
+                traces = ["straight", "turn_jump", "divergent"]
+                orders = {}
                 for replicate in range(reps):
-                    order = cases[:]
-                    rng.shuffle(order)
+                    rng.shuffle(traces)
+                    order = []
+                    for trace in traces:
+                        if replicate % 6 == 0:
+                            orders[trace] = list(permutations((False, True, "ciphertext")))
+                            rng.shuffle(orders[trace])
+                        order.extend((trace, m) for m in orders[trace][replicate % 6])
                     for trace, mode in order:
-                        result = await bench(kind, data, "split_demand", 128, trace, mode)
+                        result = await bench(kind, data, "split_demand", min(limit, N), trace, mode)
                         result["replicate"] = replicate + 1
+                        result["position"] = order.index((trace, mode)) + 1
                         d["runs"].append(result)
                         print(
                             kind,

@@ -1,10 +1,12 @@
+**Measurement correction.** Earlier release and cancellation counters cannot establish zero early issuance or successful cancellation. The [revised protocol](prepared.md) awaits execution. Historical tables retain the original counter values.
+
 # Demand, full prediction and ciphertext only prefetch
 
-This implements the first addendum test. Eight randomized mode orders were run per document. Each repeat used 64 simulated sessions, with a maximum of 64 active clients on loopback, and four views per session. The 50 ms simulated processing pause is shared by all modes. Each document and trace is one cell with eight repeats. Reported latency and throughput are medians across repeats. The p95 column is the median of each run’s per-session p95.
+This implements the first addendum test. Eight randomized mode orders were run per document. Each repeat used 64 simulated sessions, with a maximum of 64 active clients on loopback, and four views per session. The 50 ms simulated processing pause is shared by all modes. Each document and trace is one cell with eight repeats. Reported latency and throughput are medians across repeats. The p95 column is the median of each run’s foreground wait p95.
 
-Modes: demand fetches requested pixels and shares only when viewed. Full prediction speculatively fetches and decrypts both shares after a movement. Ciphertext only waits for two matching movement vectors, fetches ciphertext in the background, cancels stale requests on path changes, and requests shares only for the visible tiles. Mode order is shuffled with a fixed seed for reproducibility.
+Modes: demand fetches requested pixels and shares only when viewed. Full prediction speculatively fetches and decrypts both shares after a movement. Ciphertext only waits for two matching movement vectors, fetches ciphertext in the background, attempts to cancel stale requests on path changes, and requests shares only for the visible tiles. Mode order is shuffled with a fixed seed for reproducibility.
 
-| Corpus | Path | Mode | Median wait ms | Median p95 ms | MiB transferred | Sessions/s | Unused ciphertext B | Speculative key releases | Stale requests cancelled |
+| Corpus | Path | Mode | Median wait ms | Median p95 ms | MiB transferred | Sessions/s | Unused ciphertext B | Legacy estimate | Stale attempts |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | drawing | straight | demand | 2.89 | 8.02 | 1.319 | 310.7 | 0 | 0 | 0 |
 | drawing | straight | full prediction | 0.75 | 11.18 | 1.318 | 315.2 | 0 | 2048 | 0 |
@@ -19,7 +21,7 @@ Modes: demand fetches requested pixels and shares only when viewed. Full predict
 | ledger | divergent | full prediction | 1.21 | 12.96 | 1.197 | 305.6 | 88330 | 2048 | 0 |
 | ledger | divergent | ciphertext only | 4.06 | 8.09 | 1.183 | 304.7 | 88330 | 0 | 256 |
 
-Every recovered tile was checked against source raster hashes across all runs. Every run checked out-of-scope denial and post-withdrawal denial. Ciphertext only recorded zero speculative key releases and zero speculative plaintext decryptions. A changing direction caused 256 stale fetch cancellations in each set of eight 64-user runs.
+Every recovered tile was checked against source raster hashes across all runs. Every run checked out-of-scope denial and post-withdrawal denial. Ciphertext only recorded no unviewed plaintext. Early share issuance was not independently counted. A changing direction caused 256 stale fetch cancellation attempts in each set of eight 64-user runs.
 
 Straight paths: ciphertext only did not improve median latency over demand. Its p95 improved, with nearly identical traffic. Full prediction lowered median wait but had worse p95 and released keys early.
 

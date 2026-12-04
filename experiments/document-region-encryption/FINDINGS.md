@@ -1,3 +1,5 @@
+**Measurement correction.** Earlier release and cancellation counters cannot establish zero early issuance or successful cancellation. The [revised protocol](benchmarks/prepared.md) awaits execution. Historical tables retain the original counter values.
+
 # RegionVault research findings
 
 December 4, 2026 · Development preview · Evidence through commit 58988b7
@@ -159,12 +161,12 @@ A new branching workload tested the earlier prediction result. The trace begins 
 
 At 32 concurrent users, the median wait fell by about 0.2 ms, with 6.7 MiB more traffic. At 2,048 concurrent users, median and p95 waits increased, traffic rose 16–22%, and throughput fell. Each predictive run decrypted two tiles per user that were never viewed. This supports demand retrieval for branching work. Keep any future prediction conservative and key shares demand gated.
 
-The first run failed because the generated path could leave its page bounds. It was discarded. The corrected trace stayed in bounds. Four conditions passed tile and denial checks. Results are single-run synthetic loopback measurements. See [full results](benchmarks/divergent.md).
+The first run failed because the generated path could leave its page bounds. It was discarded. The corrected trace stayed in bounds. Eight configurations passed tile and denial checks. Results are single-run synthetic loopback measurements. See [full results](benchmarks/divergent.md).
 
 
 ## 8. Ciphertext only prediction and addendum review
 
-The user supplied a design addendum proposing randomized demand, full prediction and ciphertext only comparisons. Eight randomized order repetitions per trace and corpus were run with 64 synthetic sessions. Ciphertext only waited for two matching movement vectors, fetched ciphertext without shares, and cancelled stale requests on turns. It had zero speculative key releases and zero speculative plaintext decryptions in all checked runs. The nine existing regression tests passed.
+The user supplied a design addendum proposing randomized demand, full prediction and ciphertext only comparisons. Eight randomized order repetitions per trace and corpus were run with 64 synthetic sessions. Ciphertext only waited for two matching movement vectors, fetched ciphertext without shares, and attempted to cancel stale requests on turns. No unviewed plaintext was recorded in that mode. Early share issuance was not measured. The nine existing regression tests passed.
 
 At this scale ciphertext only did not improve median wait over demand on straight paths. Median p95 was lower in the tested cells, but each cell is small and same host. On branching paths, p95 improved in these runs while traffic increased roughly 3% on drawings and 8% on the ledger. Avoid claiming a general speedup. See [eight randomized trials](benchmarks/predictive-divergent.md).
 

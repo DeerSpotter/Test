@@ -1,3 +1,5 @@
+**Measurement correction.** Earlier release and cancellation counters cannot establish zero early issuance or successful cancellation. The [revised protocol](benchmarks/prepared.md) awaits execution. Historical tables retain the original counter values.
+
 [Eight randomized ciphertext only prefetch trials](benchmarks/predictive-divergent.md).
 
 [Divergent task results](benchmarks/divergent.md).
