@@ -11,6 +11,8 @@ These instructions apply to this experiment and its subdirectories. Follow the u
 
 ## Research objective
 
+Read [use cases and pilot criteria](USE_CASES.md) before selecting a workload. Treat the catalog as proposed applications. Record the role, requested evidence, prohibited regions and expected abstentions. Keep benchmarks stopped until authorized.
+
 Give a reader the minimum authorized document content needed for its actual task, with enough context to interpret it. Preserve labels, units, signs, conditions, provenance and revision. Treat permission, an explicit request and a prediction as three distinct events.
 
 Keep on-demand retrieval as the default. Godot drives the earlier OCR experiment. The Python TCP harness measures retrieval of prebuilt tiles. RSA distribution is a separate experiment. Never combine percentage gains from different stages into a claimed end-to-end speedup.
