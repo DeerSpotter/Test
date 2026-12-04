@@ -94,7 +94,9 @@ def start(u):
     return (u % (PAGES // 8)) * 512
 
 
-async def bench(kind, data, mode, limit):
+async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
+    waits = []
+    counts = Counter()
     keys, records, truths, _ = data
     split = mode.startswith("split")
     demand = mode == "split_demand"
@@ -185,12 +187,9 @@ async def bench(kind, data, mode, limit):
                     pads = response[1:]
                 base = start(u) + 64 * ((u // 24) % 8)
                 cache = {}
-                for step in range(4):
-                    begin = time.perf_counter()
-                    origin = base + 8 * ((u // 5) % 7) + (u % 4) + step
-                    gaze = {origin, origin + 1, origin + 8, origin + 9}
-                    wanted = set(range(base, base + 64)) if mode == "split_page" else gaze
-                    ids = sorted(wanted - cache.keys())
+
+                async def fetch(ids):
+                    nonlocal pads, checks
                     if ids:
                         requests = [ask("store", ids), ask("authority", ids)]
                         if demand:
@@ -217,10 +216,51 @@ async def bench(kind, data, mode, limit):
                             checks += 1
                             cache[i] = raw
                         require(pos == len(blocks))
+
+                seen = set()
+                pending = None
+                previous = None
+                x0, y0 = u % 4, (u // 5) % 7
+                path = [(x0 + n, y0) for n in range(4)]
+                if trace == "turn_jump":
+                    path[2] = (x0 + 1, y0 + 1 if y0 < 6 else y0 - 1)
+                    path[3] = (6 - x0, 6 - y0)
+
+                def view(x, y):
+                    origin = base + 8 * y + x
+                    return {origin, origin + 1, origin + 8, origin + 9}
+
+                begin = time.perf_counter()
+                for step, (x, y) in enumerate(path):
+                    if not trace:
+                        begin = time.perf_counter()
+                    gaze = view(x, y)
+                    seen.update(gaze)
+                    if pending is not None:
+                        await pending
+                        pending = None
+                    wanted = set(range(base, base + 64)) if mode == "split_page" else gaze
+                    await fetch(sorted(wanted - cache.keys()))
                     require(gaze <= cache.keys())
                     if step == 0:
                         first_views.append((time.perf_counter() - t) * 1000)
                     lat.append((time.perf_counter() - begin) * 1000)
+                    if trace and step:
+                        waits.append((time.perf_counter() - begin) * 1000)
+                    if trace and step < 3:
+                        if predict and previous is not None:
+                            nx, ny = 2 * x - previous[0], 2 * y - previous[1]
+                            if 0 <= nx <= 6 and 0 <= ny <= 6:
+                                ids = sorted(view(nx, ny) - cache.keys())
+                                if ids:
+                                    counts["prefetched"] += len(ids)
+                                    pending = a.create_task(fetch(ids))
+                        previous = (x, y)
+                        deadline = time.perf_counter() + dwell
+                        await a.sleep(dwell)
+                        begin = deadline
+                counts["unused"] += len(cache.keys() - seen)
+                counts["needed"] += len(seen)
                 sessions.append((time.perf_counter() - t) * 1000)
             finally:
                 for r, w in sockets.values():
@@ -236,10 +276,21 @@ async def bench(kind, data, mode, limit):
         elapsed = time.perf_counter() - t
         wire = lo() - before
         if demand:
-            require(len(pairs) == N * 10)
+            require(len(pairs) == checks)
         await user(0, True)
-        require(len(sessions) == N and checks == N * (64 if mode == "split_page" else 10))
+        require(len(sessions) == N)
+        if trace:
+            require(len(waits) == 3 * N and checks == counts["needed"] + counts["unused"])
+        else:
+            require(checks == N * (64 if mode == "split_page" else 10))
         return dict(
+            trace=trace,
+            predict=predict,
+            dwell_ms=dwell * 1000 if trace else 0,
+            prefetched=counts["prefetched"],
+            unused=counts["unused"],
+            median_wait_ms=statistics.median(waits) if waits else None,
+            p95_wait_ms=sorted(waits)[math.ceil(0.95 * len(waits)) - 1] if waits else None,
             mode=mode,
             concurrency=limit,
             users=N,
@@ -273,6 +324,22 @@ async def main():
         for kind in ["drawing", "ledger"]:
             data = corpus(src, kind)
             d = report["documents"][kind] = dict(**data[-1], runs=[])
+            if "--predict" in sys.argv[2:]:
+                for limit in (32, 2048):
+                    for trace in ("straight", "turn_jump"):
+                        for predict in (False, True):
+                            result = await bench(kind, data, "split_demand", limit, trace, predict)
+                            d["runs"].append(result)
+                            print(
+                                kind,
+                                limit,
+                                trace,
+                                predict,
+                                result["median_wait_ms"],
+                                file=sys.stderr,
+                                flush=True,
+                            )
+                continue
             for limit in [32, 256, 2048]:
                 for mode in [
                     "online_gaze",

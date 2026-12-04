@@ -1,5 +1,7 @@
 # RegionVault · development preview
 
+[Predictive gaze benchmark](benchmarks/predict.md).
+
 [On-demand share provisioning results](benchmarks/demand.md).
 
 [Split-key gaze experiment, measured TCP transfers and limitations](benchmarks/gaze-network.md).
