@@ -92,3 +92,7 @@ Read the [Hub field report](../../github-ideas-review-2026-12-04.md) before tran
 A useful next fixture has three cases. Move an unchanged view, change a tolerance while keeping the nominal value, then renumber decoder fields while preserving the engineering meaning. Require three distinct outcomes. Verify that a restricted viewer can receive an approved title block and BOM without geometry, hidden references or unauthorized cache results.
 
 This is proposed work. The benchmark hold still applies.
+
+## Revision helper status
+
+Read [revision review](REVISION_REVIEW.md) before extending this work. The reviewed comparison, standalone text projection and whole-section cache are opt-in Python helpers with synthetic correctness fixtures. They await runtime validation. The Hub decoder still needs an adapter that captures complete input and output state. Do not infer whole-document equivalence from a selected comparison. The standalone flag governs only the projection helper. Check all other routes before exposing a restricted client.

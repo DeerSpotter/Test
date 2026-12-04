@@ -1,5 +1,7 @@
 # RegionVault · development preview
 
+[Reviewed revision comparison, restricted text export and decoder cache](REVISION_REVIEW.md) · Prepared for validation.
+
 **How little of a document does an AI need to see to give you an answer you can trust?**
 
 RegionVault began with a tiny character in a simulation. Imagine dropping that character onto a blueprint and asking it to find one measurement. Where should it look? How would it know which units apply? Could it bring back the answer while the rest of the drawing stays encrypted?
