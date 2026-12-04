@@ -1,3 +1,5 @@
+[Eight randomized ciphertext only prefetch trials](benchmarks/predictive-divergent.md).
+
 [Divergent task results](benchmarks/divergent.md).
 
 # RegionVault · development preview

@@ -1,11 +1,11 @@
 """Loopback experiment only. No transport security or identity authentication."""
 
-import asyncio as a, hashlib, json, math, os, platform, statistics, struct, sys, time, zlib
+import asyncio as a, random, hashlib, json, math, os, platform, statistics, struct, sys, time, zlib
 from collections import Counter
 import fitz, cryptography
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-N = 2048
+N = int(os.environ.get("RV_USERS", "2048"))
 PAGES = 192
 U = struct.Struct("!I")
 
@@ -169,7 +169,12 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                 msg = b"Q" + frame(b"".join(U.pack(i) for i in [u, *ids]))
                 w.write(msg)
                 await w.drain()
-                reply = await read(r)
+                try:
+                    reply = await read(r)
+                except a.CancelledError:
+                    w.close()
+                    sockets.pop(role, None)
+                    raise
                 if not probe:
                     traffic[role] += len(msg) + 4 + len(reply)
                 return reply
@@ -190,23 +195,46 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                 base = start(u) + 64 * ((u // 24) % 8)
                 cache = {}
 
-                async def fetch(ids):
+                cipher_cache = {}
+
+                async def get_ciphertexts(ids):
+                    missing = [i for i in ids if i not in cipher_cache]
+                    if missing:
+                        blocks = await ask("store", missing)
+                        require(blocks[:1] == b"Y")
+                        pos = 1
+                        for i in missing:
+                            n = U.unpack_from(blocks, pos)[0]
+                            pos += 4
+                            cipher_cache[i] = blocks[pos : pos + n]
+                            pos += n
+                        require(pos == len(blocks))
+                    return [cipher_cache[i] for i in ids]
+
+                async def fetch_cipher(ids):
+                    if ids:
+                        await get_ciphertexts(ids)
+                        counts["speculative_cipher_bytes"] += sum(
+                            map(len, (cipher_cache[i] for i in ids))
+                        )
+
+                async def fetch(ids, ciphertext_only=False):
                     nonlocal pads, checks
                     if ids:
-                        requests = [ask("store", ids), ask("authority", ids)]
+                        if ciphertext_only:
+                            await fetch_cipher(ids)
+                            return
+                        cipher_records = await get_ciphertexts(ids)
+                        requests = [ask("authority", ids)]
                         if demand:
                             requests.append(ask("setup", ids))
-                        blocks, parts, *extra = await a.gather(*requests)
+                        parts, *extra = await a.gather(*requests)
                         if demand:
                             require(extra[0][:1] == b"Y" and len(extra[0]) == 1 + 32 * len(ids))
                             pads = extra[0][1:]
-                        require(blocks[:1] == parts[:1] == b"Y" and len(parts) == 1 + 32 * len(ids))
-                        pos = 1
+                        require(parts[:1] == b"Y" and len(parts) == 1 + 32 * len(ids))
                         for j, i in enumerate(ids):
-                            n = U.unpack_from(blocks, pos)[0]
-                            pos += 4
-                            b = blocks[pos : pos + n]
-                            pos += n
+                            b = cipher_records[j]
                             key = parts[1 + j * 32 : 33 + j * 32]
                             offset = (j if demand else i - start(u)) * 32
                             if split:
@@ -217,18 +245,20 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                             require(digest(raw) == truths[i])
                             checks += 1
                             cache[i] = raw
-                        require(pos == len(blocks))
 
                 seen = set()
                 pending = None
+                pending_ids = set()
                 previous = None
+                prior_delta = None
+                consistent_moves = 0
                 x0, y0 = u % 4, (u // 5) % 5
                 path = [(x0 + n, y0) for n in range(4)]
                 if trace == "divergent":
                     if u % 2:
-                        path[2:] = [(x0, y0 + 1), (x0, y0 + 2)]
+                        path[3] = (x0 + 2, y0 + 1)
                     else:
-                        path[2:] = [(x0 + 1, y0), (x0 + 2, y0)]
+                        path[3] = (x0 + 3, y0)
                 if trace == "turn_jump":
                     path[2] = (x0 + 1, y0 + 1 if y0 < 6 else y0 - 1)
                     path[3] = (6 - x0, 6 - y0)
@@ -244,8 +274,14 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                     gaze = view(x, y)
                     seen.update(gaze)
                     if pending is not None:
-                        await pending
+                        if predict == "ciphertext" and not pending_ids.issubset(gaze):
+                            pending.cancel()
+                            await a.gather(pending, return_exceptions=True)
+                            counts["cancelled_prefetches"] += 1
+                        else:
+                            await pending
                         pending = None
+                        pending_ids.clear()
                     wanted = set(range(base, base + 64)) if mode == "split_page" else gaze
                     await fetch(sorted(wanted - cache.keys()))
                     require(gaze <= cache.keys())
@@ -255,18 +291,35 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
                     if trace and step:
                         waits.append((time.perf_counter() - begin) * 1000)
                     if trace and step < 3:
-                        if predict and previous is not None:
-                            nx, ny = 2 * x - previous[0], 2 * y - previous[1]
-                            if 0 <= nx <= 6 and 0 <= ny <= 6:
-                                ids = sorted(view(nx, ny) - cache.keys())
-                                if ids:
-                                    counts["prefetched"] += len(ids)
-                                    pending = a.create_task(fetch(ids))
+                        if previous is not None:
+                            dx, dy = x - previous[0], y - previous[1]
+                            if (dx, dy) == prior_delta:
+                                consistent_moves += 1
+                            else:
+                                consistent_moves = 1
+                            nx, ny = x + dx, y + dy
+                            ids = (
+                                sorted(view(nx, ny) - cache.keys())
+                                if 0 <= nx <= 6 and 0 <= ny <= 6
+                                else []
+                            )
+                            if predict is True and ids:
+                                counts["prefetched"] += len(ids)
+                                pending_ids = set(ids)
+                                pending = a.create_task(fetch(ids))
+                            elif predict == "ciphertext" and consistent_moves >= 2 and ids:
+                                counts["prefetched"] += len(ids)
+                                pending_ids = set(ids)
+                                pending = a.create_task(fetch(ids, ciphertext_only=True))
+                            prior_delta = (dx, dy)
                         previous = (x, y)
                         deadline = time.perf_counter() + dwell
                         await a.sleep(dwell)
                         begin = deadline
                 counts["unused"] += len(cache.keys() - seen)
+                counts["unused_cipher_bytes"] += sum(
+                    len(cipher_cache[i]) for i in cipher_cache.keys() - seen
+                )
                 counts["needed"] += len(seen)
                 sessions.append((time.perf_counter() - t) * 1000)
             finally:
@@ -295,7 +348,13 @@ async def bench(kind, data, mode, limit, trace=None, predict=False, dwell=0.05):
             predict=predict,
             dwell_ms=dwell * 1000 if trace else 0,
             prefetched=counts["prefetched"],
-            unused=counts["unused"],
+            speculative_cipher_bytes=counts["speculative_cipher_bytes"],
+            speculative_key_releases=(
+                0 if predict in (False, "ciphertext") else counts["prefetched"]
+            ),
+            cancelled_prefetches=counts["cancelled_prefetches"],
+            unviewed_plaintext_decryptions=counts["unused"],
+            unused_ciphertext_bytes=counts["unused_cipher_bytes"],
             median_wait_ms=statistics.median(waits) if waits else None,
             p95_wait_ms=sorted(waits)[math.ceil(0.95 * len(waits)) - 1] if waits else None,
             mode=mode,
@@ -331,10 +390,35 @@ async def main():
         for kind in ["drawing", "ledger"]:
             data = corpus(src, kind)
             d = report["documents"][kind] = dict(**data[-1], runs=[])
+            if "--replicates" in sys.argv[2:]:
+                reps = int(sys.argv[sys.argv.index("--replicates") + 1])
+                rng = random.Random(20261204)
+                cases = [
+                    (trace, mode)
+                    for trace in ("straight", "divergent")
+                    for mode in (False, True, "ciphertext")
+                ]
+                for replicate in range(reps):
+                    order = cases[:]
+                    rng.shuffle(order)
+                    for trace, mode in order:
+                        result = await bench(kind, data, "split_demand", 128, trace, mode)
+                        result["replicate"] = replicate + 1
+                        d["runs"].append(result)
+                        print(
+                            kind,
+                            replicate + 1,
+                            trace,
+                            mode,
+                            result["median_wait_ms"],
+                            file=sys.stderr,
+                            flush=True,
+                        )
+                continue
             if "--predict" in sys.argv[2:]:
                 for limit in (32, 2048):
                     for trace in ("straight", "turn_jump", "divergent"):
-                        for predict in (False, True):
+                        for predict in (False, True, "ciphertext"):
                             result = await bench(kind, data, "split_demand", limit, trace, predict)
                             d["runs"].append(result)
                             print(
