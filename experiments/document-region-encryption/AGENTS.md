@@ -77,3 +77,18 @@ Expect two corpora, three traces, three modes and twelve repeats, totaling 216 c
 4. Evaluate hierarchical rekeying and post-quantum encapsulation separately. Measure bytes, recipients affected and update time. Avoid claims of stronger RSA, universal logarithmic update cost or novelty without evidence.
 
 At each handoff, leave the current branch, evidence revision, outstanding failures, next authorized action and benchmark authorization status easy to find.
+
+## Lessons from native Creo drawings
+
+Read the [Hub field report](../../github-ideas-review-2026-12-04.md) before transferring RegionVault ideas to native CAD. Its measurements belong to the Hub. Keep them separate from RegionVault benchmarks. The report describes some visual comparison work as planned or in progress.
+
+- Identify the expensive operation first. Native drawings may require sequential decoding before spatial selection is possible. Reuse decoder snapshots during candidate searches. Parallelize independent files and suitable image or scoring operations. Measure hardware transfer costs and compare outputs.
+- Equal record bytes can yield different values under different field tables. Default to full decoding for changed sections. Only consider partial replay if input state, outgoing state, offsets and downstream results can be reproduced. Include a case where an early field definition shifts later identifiers.
+- Distinguish cold reads, exact repeats and new revisions. Key section caches by content, decoder version and all relevant external decoding inputs. Keep authorization checks current on cache hits. Do not assume document revision reuse from repeat-read timings.
+- Track missing sheets, unread dimension slots, table recognition and false field definitions separately from speed. Compare against known answers as well as the previous decoder. Identical output can preserve an existing error.
+- For comparisons, load explicitly requested revisions together when authorized. Account separately for any guessed dependencies. Preserve genuine movement as a reported transform. Align for visual difference detection and retain original coordinates.
+- Match decoded features across revisions using sheet, view, feature identity, label, units and geometry. Use visual differences to locate discrepancies and flag ambiguous matches. Report changes to values, tolerances, units, formatting and placement separately. Never infer an exact dimension change from a pixel difference alone.
+
+A useful next fixture has three cases. Move an unchanged view, change a tolerance while keeping the nominal value, then renumber decoder fields while preserving the engineering meaning. Require three distinct outcomes. Verify that a restricted viewer can receive an approved title block and BOM without geometry, hidden references or unauthorized cache results.
+
+This is proposed work. The benchmark hold still applies.
