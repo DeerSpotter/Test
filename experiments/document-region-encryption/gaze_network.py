@@ -97,6 +97,9 @@ def start(u):
 async def bench(kind, data, mode, limit):
     keys, records, truths, _ = data
     split = mode.startswith("split")
+    demand = mode == "split_demand"
+    first_views = []
+    pairs = {}
     shares = {}
     denied = set()
     traffic = Counter()
@@ -107,6 +110,15 @@ async def bench(kind, data, mode, limit):
     def serve(role, u, ids):
         if u >= N or u in denied or any(not start(u) <= i < start(u) + 512 for i in ids):
             return b"D"
+        if demand and role in ("setup", "authority"):
+            # Simulate a trusted issuer. Either request can arrive first.
+            selected = []
+            for i in ids:
+                if (u, i) not in pairs:
+                    pad = os.urandom(32)
+                    pairs[u, i] = (pad, xor(pad, keys[i]))
+                selected.append(pairs[u, i][int(role == "authority")])
+            return b"Y" + b"".join(selected)
         if role == "setup":
             if ids or u in shares:
                 return b"D"
@@ -167,7 +179,7 @@ async def bench(kind, data, mode, limit):
                     require(await ask("authority", [start(u)]) == b"D")
                     return
                 pads = b""
-                if split:
+                if split and not demand:
                     response = await ask("setup", [])
                     require(response[:1] == b"Y" and len(response) == 16385)
                     pads = response[1:]
@@ -180,7 +192,13 @@ async def bench(kind, data, mode, limit):
                     wanted = set(range(base, base + 64)) if mode == "split_page" else gaze
                     ids = sorted(wanted - cache.keys())
                     if ids:
-                        blocks, parts = await a.gather(ask("store", ids), ask("authority", ids))
+                        requests = [ask("store", ids), ask("authority", ids)]
+                        if demand:
+                            requests.append(ask("setup", ids))
+                        blocks, parts, *extra = await a.gather(*requests)
+                        if demand:
+                            require(extra[0][:1] == b"Y" and len(extra[0]) == 1 + 32 * len(ids))
+                            pads = extra[0][1:]
                         require(blocks[:1] == parts[:1] == b"Y" and len(parts) == 1 + 32 * len(ids))
                         pos = 1
                         for j, i in enumerate(ids):
@@ -189,7 +207,7 @@ async def bench(kind, data, mode, limit):
                             b = blocks[pos : pos + n]
                             pos += n
                             key = parts[1 + j * 32 : 33 + j * 32]
-                            offset = (i - start(u)) * 32
+                            offset = (j if demand else i - start(u)) * 32
                             if split:
                                 key = xor(key, pads[offset : offset + 32])
                             raw = zlib.decompress(
@@ -200,6 +218,8 @@ async def bench(kind, data, mode, limit):
                             cache[i] = raw
                         require(pos == len(blocks))
                     require(gaze <= cache.keys())
+                    if step == 0:
+                        first_views.append((time.perf_counter() - t) * 1000)
                     lat.append((time.perf_counter() - begin) * 1000)
                 sessions.append((time.perf_counter() - t) * 1000)
             finally:
@@ -215,6 +235,8 @@ async def bench(kind, data, mode, limit):
         await a.gather(*(user(i) for i in range(N)))
         elapsed = time.perf_counter() - t
         wire = lo() - before
+        if demand:
+            require(len(pairs) == N * 10)
         await user(0, True)
         require(len(sessions) == N and checks == N * (64 if mode == "split_page" else 10))
         return dict(
@@ -228,6 +250,7 @@ async def bench(kind, data, mode, limit):
             verified_tiles=checks,
             denials_checked=2,
             median_step_ms=statistics.median(lat),
+            median_first_view_ms=statistics.median(first_views),
             median_session_ms=statistics.median(sessions),
             p95_session_ms=sorted(sessions)[math.ceil(0.95 * N) - 1],
         )
@@ -251,7 +274,11 @@ async def main():
             data = corpus(src, kind)
             d = report["documents"][kind] = dict(**data[-1], runs=[])
             for limit in [32, 256, 2048]:
-                for mode in ["online_gaze", "split_gaze", "split_page"]:
+                for mode in [
+                    "online_gaze",
+                    "split_gaze",
+                    "split_demand" if "--demand" in sys.argv[2:] else "split_page",
+                ]:
                     result = await bench(kind, data, mode, limit)
                     d["runs"].append(result)
                     print(kind, mode, limit, result["seconds"], file=sys.stderr, flush=True)

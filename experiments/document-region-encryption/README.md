@@ -1,5 +1,7 @@
 # RegionVault · development preview
 
+[On-demand share provisioning results](benchmarks/demand.md).
+
 [Split-key gaze experiment, measured TCP transfers and limitations](benchmarks/gaze-network.md).
 
 [RSA distribution benchmark and reproduction steps](benchmarks/spatial-rsa.md).
