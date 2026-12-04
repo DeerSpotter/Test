@@ -1,5 +1,7 @@
 # RegionVault · development preview
 
+**[Full findings](FINDINGS.md) · [Download the PDF](FINDINGS.pdf)**
+
 [Predictive gaze benchmark](benchmarks/predict.md).
 
 [On-demand share provisioning results](benchmarks/demand.md).
