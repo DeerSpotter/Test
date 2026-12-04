@@ -85,7 +85,15 @@ def main():
     parser.add_argument("--tessdata", help="Enable persistent gaze OCR using tesserocr and this English model directory")
     parser.add_argument("--sheet", action="store_true", help="Use the original batched gaze reader")
     parser.add_argument("--seed", type=int, default=982366)
+    parser.add_argument("--archive-dir", type=Path, help="Persist accepted gaze fields and receipts")
+    parser.add_argument("--archive-key", type=Path)
     args = parser.parse_args()
+    if bool(args.archive_dir) != bool(args.archive_key) or (args.archive_dir and args.full_page):
+        parser.error("Use --archive-dir and --archive-key together on a gaze run")
+    if args.archive_dir:
+        from regionvault import build_reviewed
+        args.archive_dir.mkdir(parents=True, exist_ok=False)
+        archive_key = args.archive_key.read_bytes()
     onnxruntime.disable_telemetry_events()
     start = perf_counter()
     engine = RapidOCR(intra_op_num_threads=2,inter_op_num_threads=1)
@@ -117,7 +125,13 @@ def main():
                     path, scan, _ = jobs[job]
                     if not args.full_page and scan:
                         if "points" in req:
-                            reply = canonical(gaze_scan.extract(pending.pop(job),req["points"],engine,grants,api))
+                            state = pending.pop(job)
+                            records = [] if args.archive_dir else None
+                            reply = canonical(gaze_scan.extract(state, req["points"], engine, grants, api, records))
+                            if records:
+                                target = args.archive_dir / f"scan-{job}.sqlite"
+                                receipt = build_reviewed(target, archive_key, state[0], "benchmark-1", records)
+                                target.with_suffix(".json").write_bytes(canonical(receipt))
                         else:
                             svg, pending[job] = gaze_scan.prepare_map(path)
                             reply = canonical({"svg":svg})

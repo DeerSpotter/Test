@@ -31,7 +31,10 @@ jobs:
             python3 -m venv "$RUNNER_TEMP/ocr-venv"
             source "$RUNNER_TEMP/ocr-venv/bin/activate"
             python -m pip install -r experiments/document-region-encryption/requirements.txt
-            python -B -m unittest discover -s experiments/document-region-encryption -p test_region_store.py -v
+            python -m pip install './experiments/document-region-encryption[dev,mcp,pdf]'
+            regionvault --help
+            regionvault-mcp --help
+            python -B -m pytest -q experiments/document-region-encryption/tests experiments/document-region-encryption/test_region_store.py
             python -B experiments/document-region-encryption/run.py --out "$RUNNER_TEMP/document-region-encryption.json"
           ) 2>&1 | tee "$RUNNER_TEMP/document-region-encryption.log"
           result=${PIPESTATUS[0]}
@@ -55,7 +58,7 @@ jobs:
             const resultPath = process.env.RUNNER_TEMP + '/document-region-encryption.json';
             const result = fs.existsSync(resultPath) ? fs.readFileSync(resultPath, 'utf8') : 'No result JSON was produced. Inspect the diagnostic.';
             const run = `${process.env.GITHUB_SERVER_URL}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const body = `${marker}\n## Document region encryption ${passed ? 'PASS' : 'FAIL'}\n\nSynthetic encrypted region disclosure checks.\n\n~~~text\n${diagnostic.slice(-10000).replace(/~~~/g, '~~~ ')}\n~~~\n\n### Result\n~~~json\n${result.slice(0, 7000)}\n~~~\n\n[Workflow run](${run})`;
+            const body = `${marker}\n## Document region encryption ${passed ? 'PASS' : 'FAIL'}\n\nRegionVault packaging, archive, MCP and disclosure checks.\n\n~~~text\n${diagnostic.slice(-10000).replace(/~~~/g, '~~~ ')}\n~~~\n\n### Result\n~~~json\n${result.slice(0, 7000)}\n~~~\n\n[Workflow run](${run})`;
             await core.summary.addRaw(body.replace(marker, '')).write();
             if (context.eventName !== 'pull_request') return;
             const { owner, repo } = context.repo;

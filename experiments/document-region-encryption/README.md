@@ -1,4 +1,8 @@
-# Document region encryption experiment
+# RegionVault · development preview
+
+[Install the package, import documents, configure MCP and migrate archives](REGIONVAULT.md). The sections below document the individual experiments and their separate measurements.
+
+## Original broker fixture
 
 Test whether an authorized worker can answer a chart question while receiving only the permitted document regions. This is a boundary test for the PDF region-map concept in the document OCR simulator experiment.
 
@@ -139,7 +143,7 @@ The broker and its in-memory keys, policy, and context must be trusted. Region c
 
 ## CI
 
-The path-filtered CPU workflow runs this synthetic experiment, posts the real diagnostic and result to one automatically updated PR comment, preserves the log and JSON, and then enforces the recorded failure status. Run it locally with the same command when CI is unavailable.
+The path-filtered CPU workflow installs RegionVault, checks both entry points, runs the archive, CLI and MCP tests and the synthetic broker experiment, posts the real diagnostic and result to one automatically updated PR comment, preserves the log and JSON, and then enforces the recorded failure status. Run it locally with the same command when CI is unavailable.
 
 ## Reference
 

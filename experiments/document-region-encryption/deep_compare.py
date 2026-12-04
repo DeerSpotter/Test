@@ -11,7 +11,7 @@ from statistics import median
 from time import perf_counter
 from zipfile import ZipFile
 
-import numpy as np
+from regionvault.ocr import rapid_read
 from PIL import Image, ImageOps
 from rapidocr_onnxruntime import RapidOCR
 from blind_lookup import ocr, words
@@ -48,11 +48,6 @@ def real_fields(path, split="testing_data"):
                 overlap = any(intersects(box, word["box"]) for other in form
                               if other["id"] != entity["id"] for word in other["words"])
                 yield Path(name).stem, entity["id"], image.crop(box), expected, overlap
-
-
-def rapid_read(engine, image):
-    result, _ = engine(np.asarray(image.convert("RGB")), use_det=False, use_cls=False)
-    return result[0][0].strip() if result else ""
 
 
 def regression(engine):

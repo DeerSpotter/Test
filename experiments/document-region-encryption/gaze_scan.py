@@ -9,7 +9,7 @@ import fitz
 import numpy as np
 from PIL import Image, ImageOps
 from blind_lookup import render, words
-from revision_trial import rapid_read
+from regionvault.ocr import focus, local_reader, rapid_read
 from run import Context, open_region, seal_region
 
 
@@ -59,37 +59,7 @@ def sheet_read(crops):
     return [" ".join(line) for line in lines]
 
 
-def focus(crop, scale):
-    # Trim only pure white margins. Never pull pixels from neighboring fields.
-    box = ImageOps.invert(crop).getbbox()
-    if box is None:
-        return None
-    ink = crop.crop(box)
-    enlarged = ink.resize((ink.width*scale, ink.height*scale), Image.Resampling.LANCZOS)
-    return ImageOps.expand(enlarged, 8, fill=255)
-
-
-def local_reader(api):
-    # Identical crops within this document share recognition, never permissions.
-    cache = {}
-
-    def recognize(crops, scale=2):
-        lines = []
-        for crop in crops:
-            image = focus(crop, scale)
-            if image is None:
-                lines.append("")
-                continue
-            key = (image.size, image.tobytes())
-            if key not in cache:
-                api.SetImage(image)
-                cache[key] = api.GetUTF8Text().strip()
-            lines.append(cache[key])
-        return lines
-    return recognize
-
-
-def extract(state, points, engine, grants, api=None):
+def extract(state, points, engine, grants, api=None, archive_fields=None):
     recognize = local_reader(api) if api is not None else sheet_read
     digest,regions = state
     selected = []
@@ -156,6 +126,8 @@ def extract(state, points, engine, grants, api=None):
         doc,revision,station = request
         ctx = Context(digest,1,secrets.token_hex(16),index,rect)
         payload = dict(doc=doc,revision=revision,station=station,value=value,unit=unit,page=index)
+        if archive_fields is not None:
+            archive_fields.append(dict(payload, id=ctx.region, alias="pressure", bounds=list(rect)))
         key = secrets.token_bytes(32)
         fields.append(open_region(key,ctx,seal_region(key,ctx,payload)))
     return fields
